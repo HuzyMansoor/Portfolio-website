@@ -57,6 +57,8 @@ supabase.com → **New project**. Pick the region closest to you and save the da
 ### 2. Create the tables, security rules and storage bucket
 **SQL Editor** → **New query** → paste the whole of `supabase/migrations/20261215120000_portfolio_schema.sql` → **Run**. You should see "Success. No rows returned".
 
+Then do the same with `supabase/migrations/20261215130000_messages.sql` (the letters sent from the Reach out page). Run the files in that order.
+
 This creates `projects`, `updates`, an `admins` allow-list, the `media` storage bucket (50 MB per file), and Row Level Security:
 - anyone can read rows where `published = true` (updates only if their project is published too)
 - only user IDs in `admins` can create, edit, delete, see drafts, or upload/delete files
@@ -135,6 +137,14 @@ The password is your Supabase admin account's password (step 4). It is checked b
 - Removing media or deleting an update also deletes the files from storage.
 
 Projects: edit every field, upload a cover, publish/unpublish, reorder with the arrows (that's the home page order), delete.
+
+## Letters (Reach out page)
+
+Visitors write you a letter at `/reach-out`: what they think you should build next, something they need, feedback, or just hello. Letters land in **Admin → Inbox** (the tab shows how many are unread). Open one to read it, reply by email if they left an address, mark it unread, or delete it.
+
+- Visitors can only *send*. They can't read, list or change any letter; that's enforced in the database, not just hidden in the site.
+- Spam guards: a hidden trap field bots fill in, a minimum time on the page before sending, length checks, and rate limits (30 letters an hour in total, 3 an hour per email address).
+- You don't get an email when a letter arrives; check the Inbox. (Email alerts need a separate email service. Ask if you want them.)
 
 ## Design
 

@@ -4,6 +4,7 @@ import { Route, Routes } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { AdminLayout } from './AdminLayout'
 import { AuthProvider, RequireAdmin } from './auth'
+import { Inbox } from './pages/Inbox'
 import { Login } from './pages/Login'
 import { ProjectForm } from './pages/ProjectForm'
 import { ProjectsList } from './pages/ProjectsList'
@@ -46,6 +47,7 @@ export function AdminApp() {
           <Route path="updates" element={<UpdatesList />} />
           <Route path="updates/new" element={<UpdateForm />} />
           <Route path="updates/:id" element={<UpdateForm />} />
+          <Route path="inbox" element={<Inbox />} />
           <Route path="*" element={<p className="py-16 text-muted">Not found.</p>} />
         </Route>
       </Routes>

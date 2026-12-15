@@ -174,3 +174,31 @@ export function today(): string {
 export function slugify(s: string): string {
   return s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80)
 }
+
+// ---------- letters (Reach out page) ----------
+export type Letter = {
+  id: string; created_at: string; name: string; email: string | null
+  kind: 'idea' | 'request' | 'feedback' | 'hello'; body: string; read: boolean
+}
+
+export async function listLetters(): Promise<Letter[]> {
+  const { data, error } = await db().from('messages').select('*').order('created_at', { ascending: false })
+  if (error) throw error
+  return data as Letter[]
+}
+
+export async function countUnreadLetters(): Promise<number> {
+  const { count, error } = await db().from('messages').select('id', { count: 'exact', head: true }).eq('read', false)
+  if (error) throw error
+  return count ?? 0
+}
+
+export async function setLetterRead(id: string, read: boolean) {
+  const { error } = await db().from('messages').update({ read }).eq('id', id)
+  if (error) throw error
+}
+
+export async function deleteLetter(id: string) {
+  const { error } = await db().from('messages').delete().eq('id', id)
+  if (error) throw error
+}

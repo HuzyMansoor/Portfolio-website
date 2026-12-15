@@ -1,7 +1,10 @@
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Container } from '../components/Container'
 import { ThemeToggle } from '../components/ThemeToggle'
+import { countUnreadLetters } from './api'
 import { useAuth } from './auth'
+import { LETTERS_CHANGED } from './pages/Inbox'
 
 const nav = ({ isActive }: { isActive: boolean }) =>
   `relative inline-flex h-full items-center font-mono text-xs uppercase tracking-wider transition-colors duration-150 hover:text-fg ${
@@ -10,6 +13,7 @@ const nav = ({ isActive }: { isActive: boolean }) =>
 
 export function AdminLayout() {
   const { signOut, session } = useAuth()
+  const unread = useUnread()
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-40 border-b border-line bg-bg">
@@ -21,6 +25,14 @@ export function AdminLayout() {
           <nav aria-label="Admin" className="flex items-stretch gap-5 sm:gap-6">
             <NavLink to="/admin" end className={nav}>Projects</NavLink>
             <NavLink to="/admin/updates" className={nav}>Updates</NavLink>
+            <NavLink to="/admin/inbox" className={nav}>
+              Inbox
+              {unread > 0 && (
+                <span className="ml-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-accent px-1.5 text-[10px] leading-5 text-accent-ink">
+                  {unread}<span className="sr-only"> unread</span>
+                </span>
+              )}
+            </NavLink>
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <a href="/" target="_blank" rel="noopener" className="hidden font-mono text-xs uppercase tracking-wider text-muted hover:text-fg sm:inline">View site ↗</a>
@@ -41,4 +53,18 @@ export function AdminLayout() {
       </footer>
     </div>
   )
+}
+
+/** Unread letter count, refreshed on navigation and whenever the Inbox changes something. */
+function useUnread() {
+  const [n, setN] = useState(0)
+  const { pathname } = useLocation()
+  useEffect(() => {
+    let live = true
+    const load = () => countUnreadLetters().then((c) => live && setN(c), () => {})
+    load()
+    window.addEventListener(LETTERS_CHANGED, load)
+    return () => { live = false; window.removeEventListener(LETTERS_CHANGED, load) }
+  }, [pathname])
+  return n
 }

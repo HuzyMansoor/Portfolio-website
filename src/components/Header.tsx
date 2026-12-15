@@ -42,12 +42,14 @@ export function Header() {
         </div>
         <FilterTabs className="order-3 -mx-2.5 h-11 w-[calc(100%+1.25rem)] border-t border-line sm:order-none sm:mx-0 sm:ml-10 sm:h-auto sm:w-auto sm:border-t-0" />
         <div className="ml-auto flex h-14 items-center gap-3 sm:h-auto sm:gap-6">
-          <a
-            href={site.contact.find((c) => c.label === 'Email')?.href ?? 'mailto:huzayfahmansoor@gmail.com'}
-            className="-mx-2.5 inline-flex items-center whitespace-nowrap rounded-[10px] px-2.5 py-1.5 text-sm font-medium text-muted transition-colors duration-200 hover:bg-surface hover:text-fg"
+          <NavLink
+            to="/reach-out"
+            className={({ isActive }) =>
+              `-mx-2.5 inline-flex items-center whitespace-nowrap rounded-[10px] px-2.5 py-1.5 text-sm font-medium transition-colors duration-200 hover:bg-surface hover:text-fg ${isActive ? 'text-fg' : 'text-muted'}`
+            }
           >
-            Contact<span className="hidden sm:inline">&nbsp;Huzayfah</span>
-          </a>
+            Reach out
+          </NavLink>
           <nav aria-label="Main" className="flex h-full">
             <NavLink to="/about" className={navClass}>About</NavLink>
           </nav>

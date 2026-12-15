@@ -10,6 +10,7 @@ const routes: RouteObject[] = [
     children: [
       { path: '/', element: <Home /> },
       { path: '/projects/:slug', lazy: () => import('./pages/ProjectPage').then((m) => ({ Component: m.ProjectPage })) },
+      { path: '/reach-out', lazy: () => import('./pages/ReachOut').then((m) => ({ Component: m.ReachOut })) },
       { path: '/about', lazy: () => import('./pages/About').then((m) => ({ Component: m.About })) },
       { path: '*', element: <NotFound /> },
     ],
