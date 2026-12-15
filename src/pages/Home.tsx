@@ -1,3 +1,4 @@
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { Container } from '../components/Container'
 import { useFilter } from '../components/FilterTabs'
@@ -27,22 +28,50 @@ async function getFeaturedProject() {
   return pool.slice().sort((a, b) => lastActivity(b).localeCompare(lastActivity(a)))[0] ?? null
 }
 
+// Entrance: on the first visit to the home page in this page load, the hero
+// choreographs in over ~1s (name rises word by word, then intro, buttons and the
+// project picture). Not on later visits within the session, never under reduced motion.
+let introPlayed = false
+const prefersReducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function useIntro() {
+  const [playing, setPlaying] = useState(() => !introPlayed && !prefersReducedMotion())
+  useEffect(() => {
+    introPlayed = true
+    if (!playing) return
+    const t = setTimeout(() => setPlaying(false), 1900) // drop the classes once everything has landed
+    return () => clearTimeout(t)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  return playing
+}
+const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
+
 function Hero() {
+  const intro = useIntro()
   const m = site.heroModel
   const featuredState = useAsync(getFeaturedProject, [])
   const featured = featuredState.status === 'ready' ? featuredState.data : null
   const showModel = !featured || featured.slug === m.projectSlug
   const toWork = () => document.getElementById('work')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
   return (
-    <section aria-labelledby="hero-name">
+    <section aria-labelledby="hero-name" className={intro ? 'intro' : undefined}>
       <Container className="grid items-center gap-10 pb-20 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14 lg:pb-28 lg:pt-20">
         <div>
-          <p className="lead text-muted">{site.greeting}</p>
+          <p className="intro-item lead text-muted" style={delay(0)}>{site.greeting}</p>
           <h1 id="hero-name" style={{ viewTransitionName: 'site-name' }} className="name-display mt-1 text-5xl sm:text-6xl lg:text-7xl">
-            <Link to="/about" viewTransition className="name-link">{site.name}</Link>
+            <Link to="/about" viewTransition className="name-link">
+              {site.name.split(' ').map((word, i, words) => (
+                <span key={i}>
+                  <span className="intro-mask">
+                    <span className="intro-word" style={delay(110 + i * 90)}>{word}</span>
+                  </span>
+                  {i < words.length - 1 && ' '}
+                </span>
+              ))}
+            </Link>
           </h1>
-          <p className="intro-serif mt-6 max-w-xl text-fg/80">{site.intro}</p>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <p className="intro-item intro-serif mt-6 max-w-xl text-fg/80" style={delay(420)}>{site.intro}</p>
+          <div className="intro-item mt-9 flex flex-wrap gap-3" style={delay(540)}>
             <button type="button" onClick={toWork} className="btn-primary pop">
               See my projects <ArrowDown width={16} height={16} />
             </button>
@@ -51,9 +80,10 @@ function Hero() {
         </div>
 
         <figure>
-          <h2 className="title-display mb-4 px-1 text-2xl sm:text-3xl">
+          <h2 className="intro-item title-display mb-4 px-1 text-2xl sm:text-3xl" style={delay(240)}>
             {!featured || featured.status === 'in progress' ? "What I'm building now" : 'My latest build'}
           </h2>
+          <div className="intro-stage" style={delay(300)}>
           {showModel ? (
             <ModelViewer
               src={asset(m.src)}
@@ -73,7 +103,8 @@ function Hero() {
               />
             </Link>
           )}
-          <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-sm text-muted">
+          </div>
+          <figcaption style={delay(720)} className="intro-item mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-sm text-muted">
             <span>
               <Link to={`/projects/${featured ? featured.slug : m.projectSlug}`} className="font-medium text-fg hover:underline hover:decoration-accent hover:underline-offset-4">{featured ? featured.title : m.label}</Link>
               <span className="mx-2" aria-hidden>·</span>
@@ -83,7 +114,7 @@ function Hero() {
               <span className="rounded-full border border-dashed border-line-strong px-2.5 py-0.5 text-xs">Placeholder model</span>
             )}
           </figcaption>
-          <Link to={`/projects/${featured ? featured.slug : m.projectSlug}`} className="btn-secondary pop mt-5 inline-flex items-center gap-2">
+          <Link to={`/projects/${featured ? featured.slug : m.projectSlug}`} style={delay(800)} className="intro-item btn-secondary pop mt-5 inline-flex items-center gap-2">
             Learn more about this project <ArrowRight width={16} height={16} />
           </Link>
         </figure>
