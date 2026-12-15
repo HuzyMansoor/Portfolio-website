@@ -84,7 +84,7 @@ function Hero() {
             )}
           </figcaption>
           <Link to={`/projects/${featured ? featured.slug : m.projectSlug}`} className="btn-secondary pop mt-5 inline-flex items-center gap-2">
-            Learn more <ArrowRight width={16} height={16} />
+            Learn more about this project <ArrowRight width={16} height={16} />
           </Link>
         </figure>
       </Container>
