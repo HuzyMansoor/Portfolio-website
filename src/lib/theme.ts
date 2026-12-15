@@ -6,6 +6,14 @@ export type Theme = 'light' | 'dark'
 const KEY = 'theme'
 const media = () => window.matchMedia('(prefers-color-scheme: dark)')
 
+function stored(): string | null {
+  try {
+    return localStorage.getItem(KEY)
+  } catch {
+    return null // storage blocked (sandboxed frame, strict privacy settings)
+  }
+}
+
 function current(): Theme {
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 }
@@ -23,7 +31,7 @@ export function useTheme() {
   useEffect(() => {
     const mq = media()
     const onChange = (e: MediaQueryListEvent) => {
-      if (localStorage.getItem(KEY)) return
+      if (stored()) return
       const next: Theme = e.matches ? 'dark' : 'light'
       apply(next)
       setTheme(next)

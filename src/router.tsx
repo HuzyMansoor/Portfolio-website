@@ -1,10 +1,10 @@
-import { createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter, createMemoryRouter, type RouteObject } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 
 // Project and About pages are code-split: the markdown parser only loads on project pages.
-export const router = createBrowserRouter([
+const routes: RouteObject[] = [
   {
     element: <Layout />,
     children: [
@@ -14,4 +14,7 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFound /> },
     ],
   },
-])
+]
+
+// The artifact preview runs in a sandboxed frame that doesn't pass URL paths through, so it keeps history in memory.
+export const router = import.meta.env.MODE === 'artifact' ? createMemoryRouter(routes) : createBrowserRouter(routes)
