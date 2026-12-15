@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens. Change colors HERE only.
+   ACCENT: one value shared by both themes. It is used only where 3:1
+   contrast is enough (focus rings, borders, underlines, dots, large
+   text). Run `npm run check:contrast` after changing it.
+   ------------------------------------------------------------------ */
+:root {
+  --accent: #E8590C;
+  --accent-ink: #0B0B0C;      /* text placed ON an accent fill */
+
+  --bg: #FAF8F5;              /* warm off-white */
+  --surface: #F2EEE7;
+  --fg: #1A1917;
+  --muted: #5C574F;
+  --border: #E2DCD2;
+  --border-strong: #C9C1B4;
+}
+
+.dark {
+  --bg: #0B0B0C;              /* near-black */
+  --surface: #151517;
+  --fg: #EDEBE7;
+  --muted: #9C978F;
+  --border: #252528;
+  --border-strong: #3A3A3F;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+}
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  /* Restrained motion: honour the OS setting everywhere. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Small monospace label: dates, specs, status, section labels. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .link-underline {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-thickness 150ms ease;
+  }
+  .link-underline:hover { text-decoration-thickness: 2px; }
+
+  /* Markdown bodies in the build log. */
+  .md { color: var(--fg); line-height: 1.7; }
+  .md > * + * { margin-top: 1em; }
+  .md h1, .md h2, .md h3, .md h4 { font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; margin-top: 1.6em; }
+  .md h1, .md h2 { font-size: 1.125rem; }
+  .md h3, .md h4 { font-size: 1rem; }
+  .md a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .md a:hover { text-decoration-thickness: 2px; }
+  .md ul { list-style: none; padding-left: 0; }
+  .md ul > li { position: relative; padding-left: 1.25em; }
+  .md ul > li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
+  .md ol { list-style: decimal; padding-left: 1.4em; }
+  .md ol > li::marker { font-family: var(--font-mono); color: var(--muted); font-size: 0.85em; }
+  .md li + li { margin-top: 0.35em; }
+  .md strong { font-weight: 600; }
+  .md code { font-family: var(--font-mono); font-size: 0.85em; background: var(--surface); border: 1px solid var(--border); padding: 0.1em 0.35em; border-radius: 3px; }
+  .md pre { font-family: var(--font-mono); font-size: 0.85em; background: var(--surface); border: 1px solid var(--border); padding: 1em; overflow-x: auto; border-radius: 4px; }
+  .md pre code { border: 0; padding: 0; background: none; }
+  .md blockquote { border-left: 2px solid var(--accent); padding-left: 1em; color: var(--muted); }
+  .md hr { border: 0; border-top: 1px solid var(--border); }
+  .md table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+  .md th, .md td { border-bottom: 1px solid var(--border); padding: 0.5em 0.75em 0.5em 0; text-align: left; }
+  .md th { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 500; }
+  .md img { border: 1px solid var(--border); border-radius: 4px; }
+}
