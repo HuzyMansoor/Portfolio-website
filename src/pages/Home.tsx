@@ -59,8 +59,7 @@ function Hero() {
     <section aria-labelledby="hero-name" className={intro ? 'intro' : undefined}>
       <Container className="grid items-center gap-10 pb-20 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14 lg:pb-28 lg:pt-20">
         <div>
-          <p className="intro-item lead text-muted" style={delay(0)}>{site.greeting}</p>
-          <h1 id="hero-name" style={{ viewTransitionName: 'site-name' }} className="name-display mt-1 text-5xl sm:text-6xl lg:text-7xl">
+          <h1 id="hero-name" style={{ viewTransitionName: 'site-name' }} className="name-display text-5xl sm:text-6xl lg:text-7xl">
             <Link to="/about" viewTransition className="name-link">
               {site.name.split(' ').map((word, i, words) => (
                 <span key={i}>
