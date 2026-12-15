@@ -54,3 +54,12 @@ export const ExitFullscreenIcon = (p: SVGProps<SVGSVGElement>) => (
 export const ResetIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6M4 4v4.6h4.6" /></svg>
 )
+export const WrenchIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z" /></svg>
+)
+export const CodeIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" /></svg>
+)
+export const ChevronDown = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><path d="m6 9 6 6 6-6" /></svg>
+)

@@ -185,12 +185,12 @@
   }
   @media (hover: hover) {
     .name-link:hover {
-      transform: scale(1.05) translateY(-2px);
+      transform: scale(1.015) translateY(-1px);
       color: var(--accent);
-      text-shadow: 0 6px 18px color-mix(in oklab, var(--accent) 30%, transparent);
+      text-shadow: 0 3px 12px color-mix(in oklab, var(--accent) 18%, transparent);
     }
   }
-  .name-link:active { transform: scale(1.02); }
+  .name-link:active { transform: scale(1.005); }
 
   .link-underline {
     text-decoration: underline;
