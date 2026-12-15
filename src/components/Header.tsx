@@ -44,7 +44,7 @@ export function Header() {
         <div className="ml-auto flex h-14 items-center gap-3 sm:h-auto sm:gap-6">
           <a
             href={site.contact.find((c) => c.label === 'Email')?.href ?? 'mailto:huzayfahmansoor@gmail.com'}
-            className="inline-flex items-center whitespace-nowrap rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-accent-ink pop sm:px-4"
+            className="-mx-2.5 inline-flex items-center whitespace-nowrap rounded-[10px] px-2.5 py-1.5 text-sm font-medium text-muted transition-colors duration-200 hover:bg-surface hover:text-fg"
           >
             Contact<span className="hidden sm:inline">&nbsp;Huzayfah</span>
           </a>
