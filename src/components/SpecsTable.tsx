@@ -7,10 +7,10 @@ export function SpecsTable({ specs }: { specs: Spec[] }) {
       <tbody>
         {specs.map((s) => (
           <tr key={s.label} className="border-b border-line last:border-b-0">
-            <th scope="row" className="py-2.5 pr-4 text-left align-top font-mono text-xs font-normal uppercase tracking-wider text-muted">
+            <th scope="row" className="py-3 pr-4 text-left align-top font-normal text-muted">
               {s.label}
             </th>
-            <td className="py-2.5 text-right font-mono text-[13px] text-fg">{s.value}</td>
+            <td className="data py-3 text-right text-fg">{s.value}</td>
           </tr>
         ))}
       </tbody>

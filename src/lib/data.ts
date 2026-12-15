@@ -1,7 +1,7 @@
 // ALL public data access goes through this module. Components never talk to Supabase
 // or src/content directly. The admin portal has its own module (src/admin/api.ts).
 
-import type { Project, Update } from '../types'
+import type { Project, RecentUpdate, Update } from '../types'
 import { localSource } from './sources/local'
 import { supabaseSource } from './sources/supabase'
 import { supabaseConfig } from './config'
@@ -31,6 +31,11 @@ export function getProjectBySlug(slug: string): Promise<Project | null> {
 
 export function getUpdatesForProject(projectId: string): Promise<Update[]> {
   return source.getUpdatesForProject(projectId)
+}
+
+/** The newest build-log entries across all projects (home page). */
+export function getRecentUpdates(limit = 4): Promise<RecentUpdate[]> {
+  return source.getRecentUpdates(limit)
 }
 
 /** Call after the admin portal changes projects, so public pages refetch. */

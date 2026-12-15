@@ -1,13 +1,94 @@
 import { Link } from 'react-router-dom'
 import { Container } from '../components/Container'
 import { useFilter } from '../components/FilterTabs'
+import { ArrowDown, ArrowRight } from '../components/Icons'
+import { ModelViewer } from '../components/ModelViewer'
 import { ProjectCard } from '../components/ProjectCard'
 import { site } from '../content/site'
-import { getProjects } from '../lib/data'
+import { asset } from '../lib/asset'
+import { getProjects, getRecentUpdates } from '../lib/data'
+import { formatDate } from '../lib/format'
 import { useAsync } from '../lib/useAsync'
 import { useTitle } from '../lib/useTitle'
 
-const headings = { all: 'All projects', physical: 'Physical projects', digital: 'Digital projects' }
+const headings = { all: 'Projects', physical: 'Physical projects', digital: 'Digital projects' }
+
+function Hero() {
+  const m = site.heroModel
+  const toWork = () => document.getElementById('work')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+  return (
+    <section aria-labelledby="hero-name">
+      <Container className="grid items-center gap-10 pb-20 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14 lg:pb-28 lg:pt-20">
+        <div>
+          <p className="lead text-muted">{site.greeting}</p>
+          <h1 id="hero-name" className="name-display mt-1 text-5xl sm:text-6xl lg:text-7xl">
+            <Link to="/about" className="name-link">{site.name}</Link>
+          </h1>
+          <p className="intro-serif mt-6 max-w-xl text-fg/80">{site.intro}</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <button type="button" onClick={toWork} className="btn-primary">
+              See my projects <ArrowDown width={16} height={16} />
+            </button>
+            <Link to="/about" className="btn-secondary">About me</Link>
+          </div>
+        </div>
+
+        <figure>
+          <ModelViewer
+            src={asset(m.src)}
+            poster={m.poster ? asset(m.poster) : undefined}
+            alt={m.alt}
+            load="idle"
+            variant="stage"
+            stageClassName="aspect-[5/4] sm:aspect-[16/11] lg:aspect-[5/4]"
+          />
+          <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-sm text-muted">
+            <span>
+              <Link to={`/projects/${m.projectSlug}`} className="font-medium text-fg hover:underline hover:decoration-accent hover:underline-offset-4">{m.label}</Link>
+              <span className="mx-2" aria-hidden>·</span>
+              Drag to rotate, pinch to zoom
+            </span>
+            {m.placeholder && (
+              <span className="rounded-full border border-dashed border-line-strong px-2.5 py-0.5 text-xs">Placeholder model</span>
+            )}
+          </figcaption>
+        </figure>
+      </Container>
+    </section>
+  )
+}
+
+function LatestUpdates() {
+  const state = useAsync(() => getRecentUpdates(4), [])
+  if (state.status !== 'ready' || state.data.length === 0) return null
+  return (
+    <section aria-labelledby="latest-heading" className="mt-28">
+      <div className="mb-8 flex items-baseline justify-between gap-4">
+        <div>
+          <h2 id="latest-heading" className="title-display text-3xl sm:text-4xl">Latest from the build log</h2>
+          <p className="mt-3 text-muted">Dated progress updates, newest first.</p>
+        </div>
+      </div>
+      <ul className="border-t border-line">
+        {state.data.map((u) => (
+          <li key={u.id} className="border-b border-line">
+            <Link
+              to={`/projects/${u.project_slug}#update-${u.id}`}
+              className="group grid gap-1 py-5 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-6"
+            >
+              <time dateTime={u.date} className="data text-muted">{formatDate(u.date)}</time>
+              <span>
+                <span className="text-lg font-medium group-hover:underline group-hover:decoration-accent group-hover:underline-offset-4">{u.title}</span>
+                <span className="mt-0.5 block text-sm text-muted">{u.project_title}</span>
+              </span>
+              <ArrowRight aria-hidden className="hidden text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-fg sm:block" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 
 export function Home() {
   useTitle()
@@ -17,33 +98,33 @@ export function Home() {
   const shown = active === 'all' ? all : all.filter((p) => p.type === active)
 
   return (
-    <Container>
-      <section className="py-16 sm:py-24">
-        <p className="label">Projects &amp; build log</p>
-        <h1 className="name-display mt-4 text-4xl sm:text-6xl">
-          <Link to="/about" className="name-link">{site.name}</Link>
-        </h1>
-        <p className="intro-serif mt-5 max-w-xl text-muted">{site.intro}</p>
-      </section>
+    <>
+      <Hero />
+      <Container>
+        <section id="work" aria-labelledby="work-heading" className="scroll-mt-28 border-t border-line pt-16 sm:pt-20">
+          <div className="mb-10 flex items-end justify-between gap-4">
+            <div>
+              <h2 id="work-heading" className="title-display text-3xl sm:text-4xl">{headings[active]}</h2>
+              <p className="mt-3 text-muted">Physical builds and digital projects, each with its own dated build log.</p>
+            </div>
+            {state.status === 'ready' && (
+              <span className="data shrink-0 text-muted">{shown.length} {shown.length === 1 ? 'project' : 'projects'}</span>
+            )}
+          </div>
 
-      <section aria-labelledby="work-heading">
-        <div className="mb-6 flex items-baseline justify-between border-b border-line pb-3">
-          <h2 id="work-heading" className="label">{headings[active]}</h2>
-          {state.status === 'ready' && (
-            <span className="font-mono text-xs tabular-nums text-muted">{String(shown.length).padStart(2, '0')}</span>
-          )}
-        </div>
+          {state.status === 'error' && <p className="text-muted">Couldn't load projects.</p>}
+          {state.status === 'ready' && shown.length === 0 && <p className="text-muted">Nothing here yet.</p>}
+          <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2">
+            {shown.map((p) => (
+              <li key={p.id}>
+                <ProjectCard project={p} />
+              </li>
+            ))}
+          </ul>
+        </section>
 
-        {state.status === 'error' && <p className="font-mono text-sm text-muted">Couldn't load projects.</p>}
-        {state.status === 'ready' && shown.length === 0 && <p className="font-mono text-sm text-muted">Nothing here yet.</p>}
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((p) => (
-            <li key={p.id}>
-              <ProjectCard project={p} />
-            </li>
-          ))}
-        </ul>
-      </section>
-    </Container>
+        <LatestUpdates />
+      </Container>
+    </>
   )
 }

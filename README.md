@@ -29,7 +29,7 @@ Without Supabase keys the site shows the local files in `src/content/` (and logs
 
 ```
 src/
-  content/site.ts            your name, intro, bio, skills, contact links
+  content/site.ts            your name, greeting, intro, home-page 3D model, bio, skills, contact links
   content/projects.ts        Phase 1 local projects (seed source)
   content/updates.ts         Phase 1 local updates (seed source)
   types.ts                   the data shape (Project, Update, MediaItem)
@@ -37,7 +37,10 @@ src/
   lib/config.ts              reads the Supabase env vars
   admin/                     the /admin portal (lazy-loaded, never linked from the site)
   index.css                  design tokens: colors, fonts, markdown styles
+  components/ModelViewer.tsx the interactive 3D viewer (home hero + build-log models)
   components/, pages/        public UI
+public/media/                local images, video and models (copied to Supabase by the seed script)
+public/draco/                Draco decoder for compressed GLB files (served from your own site)
 supabase/migrations/         database schema + security rules (run once)
 scripts/seed.ts              one-time copy of local content into Supabase
 ```
@@ -120,7 +123,7 @@ Go to `/admin` (bookmark it on your phone; it's not linked anywhere on the site)
   - Photos are resized to max 2000px and converted to WebP in the browser before upload (JPEG on browsers that can't make WebP).
   - Videos up to 50 MB (the Supabase Free plan limit). Bigger ones are refused with a prompt to use YouTube/Instagram instead. A poster frame is grabbed automatically where the browser can decode the video.
   - iPhone tip: Settings › Camera › Formats › **Most Compatible**. HEVC `.mov` files don't play in every browser.
-  - `.glb` 3D models upload now; the interactive viewer arrives in Phase 3.
+  - 3D models: `.glb` (best) or `.stl` (converted to GLB on your phone/laptop before upload). A poster image is rendered automatically from the model's first frame; use **Re-render poster from 3D view** after changing things, or upload your own. Give each model a part name. See "Exporting from SolidWorks" below.
   - Paste a YouTube or Instagram link to embed it.
   - Each item gets a caption; images also get alt text (describe what's in the photo).
 - **Save draft** keeps it private; **Publish** puts it live. Drafts are only visible to you in the admin portal.
@@ -128,6 +131,25 @@ Go to `/admin` (bookmark it on your phone; it's not linked anywhere on the site)
 
 Projects: edit every field, upload a cover, publish/unpublish, reorder with the arrows (that's the home page order), delete.
 
+## Design
+
+- **Colors:** clean white / near-black, deep ink text, one accent ("racing green" `#17855A`). All colors are tokens at the top of `src/index.css`.
+- **Type:** Playfair Display for your name and page titles, EB Garamond for lead paragraphs, Inter for everything you read, JetBrains Mono only for data (dates, specs, numbers).
+- **Home page 3D model:** set in `src/content/site.ts` → `heroModel`. Drop your GLB in `public/media/`, point `src` at it, and set `placeholder: false`. For the poster, use a transparent PNG/WebP screenshot of the same view; until you have one, remove the `poster` line and a neutral placeholder shows while the model loads.
+
+## Exporting from SolidWorks
+
+The viewer takes **GLB** files. Aim for under 10 MB: phones download every byte.
+
+1. **File › Save As** → *Save as type:* **Extended Reality (\*.glb)**.
+2. Click **Options** before saving:
+   - Turn on **Draco compression**. It typically makes files 5–10× smaller and the site decodes it automatically.
+   - Turn on **exploded views / animations** if the assembly has an exploded view. The viewer then shows a **Play exploded view** button with pause and a scrubber.
+   - Leave appearances/textures on so colors carry over.
+3. Over 25 MB? Hide fasteners and hardware (or use a simplified configuration) and export again. The admin portal warns above 25 MB and refuses above 50 MB.
+4. **Units:** SolidWorks exports in its document units (often mm). It doesn't matter: the viewer frames the model automatically whatever its size.
+5. **Fallback, STL:** STL has no colors and no animation. Use it only when GLB export isn't available. The admin portal converts STL to GLB in the browser (neutral grey material), so the site only ever serves GLB.
+
 ## Changing the accent color
 
-Edit `--accent` in `src/index.css`, then run `npm run check:contrast`. No single color can reach 4.5:1 text contrast on both a near-black and an off-white background, so the accent is only used where 3:1 is enough (focus rings, underlines, dots, borders).
+Edit `--accent` in `src/index.css`, then run `npm run check:contrast`. The accent is shared by both themes; it needs at least 3:1 against both backgrounds (focus rings, underlines, dots) and 4.5:1 against `--accent-ink` (button text). The placeholder kart model and the favicon have the current green baked in; your real CAD replaces the model, and `public/favicon.svg` is a two-line edit.

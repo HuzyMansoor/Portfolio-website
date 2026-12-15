@@ -26,11 +26,12 @@ export const updates: Update[] = [
       { type: 'image', url: '/media/go-kart/frame-cad-2.svg', alt: 'Placeholder: side view of the kart in CAD', caption: 'Side view with seat and engine envelope' },
       {
         type: 'model',
-        url: '/media/go-kart/frame.glb', // Phase 3: real GLB exported from SolidWorks
-        poster_url: '/media/go-kart/frame-model-poster.svg',
-        alt: 'Placeholder poster for the interactive frame model',
-        part_name: 'Main frame weldment',
-        caption: 'Interactive model of the frame',
+        // Placeholder model. Replace with your SolidWorks export (see README: "Exporting from SolidWorks").
+        url: '/media/go-kart/kart-placeholder.glb',
+        poster_url: '/media/go-kart/kart-placeholder-poster.webp',
+        alt: 'Placeholder 3D model of a go-kart: frame, wheels, seat, steering and engine',
+        part_name: 'Full assembly (placeholder)',
+        caption: 'Placeholder model: drag to rotate, then play the exploded view',
       },
     ],
     published: true,

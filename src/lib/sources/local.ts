@@ -4,10 +4,7 @@ import { updates } from '../../content/updates'
 import type { Project, Update } from '../../types'
 import type { Source } from './types'
 
-// Files are referenced as "/media/...": resolve against the app's base path so the
-// site also works from a sub-path (the artifact preview).
-const base = import.meta.env.BASE_URL
-const local = (url: string) => (url.startsWith('/') ? base + url.slice(1) : url)
+import { asset as local } from '../asset'
 const resolveProject = (p: Project): Project => ({ ...p, cover_image: local(p.cover_image) })
 const resolveUpdate = (u: Update): Update => ({
   ...u,
@@ -32,5 +29,17 @@ export const localSource: Source = {
       .filter(({ u }) => u.published && u.project_id === projectId)
       .sort((a, b) => b.u.date.localeCompare(a.u.date) || b.i - a.i)
       .map(({ u }) => resolveUpdate(u))
+  },
+  async getRecentUpdates(limit) {
+    const live = new Map(projects.filter((p) => p.published).map((p) => [p.id, p]))
+    return updates
+      .map((u, i) => ({ u, i }))
+      .filter(({ u }) => u.published && live.has(u.project_id))
+      .sort((a, b) => b.u.date.localeCompare(a.u.date) || b.i - a.i)
+      .slice(0, limit)
+      .map(({ u }) => {
+        const p = live.get(u.project_id)!
+        return { id: u.id, date: u.date, title: u.title, project_slug: p.slug, project_title: p.title }
+      })
   },
 }

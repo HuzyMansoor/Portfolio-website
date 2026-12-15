@@ -1,5 +1,6 @@
 import { useRef, useState, type Dispatch, type DragEvent, type SetStateAction } from 'react'
 import { CubeIcon } from '../../components/Icons'
+import { DEFAULT_ORBIT } from '../../components/ModelViewer'
 import { parseEmbed } from '../../lib/embed'
 import type { MediaItem } from '../../types'
 import { uploadFile, uuid } from '../api'
@@ -42,7 +43,7 @@ export function MediaManager({ items, setItems, folder, onRemoved }: {
     const base: Item = { key, type: kind === 'unsupported' ? 'image' : kind, url: '', status: 'uploading', progress: 0, fileName: file.name }
 
     if (kind === 'unsupported') {
-      setItems((l) => [...l, { ...base, status: 'error', error: `"${file.name}" isn't a supported file. Use images, videos (MP4/MOV/WebM) or .glb 3D models.` }])
+      setItems((l) => [...l, { ...base, status: 'error', error: `"${file.name}" isn't a supported file. Use images, videos (MP4/MOV/WebM) or 3D models (.glb, or .stl).` }])
       return
     }
     if (kind === 'video' && file.size > VIDEO_LIMIT) {
@@ -59,7 +60,7 @@ export function MediaManager({ items, setItems, folder, onRemoved }: {
 
     let note: string | undefined
     if (kind === 'video' && extOf(file) === 'mov') note = 'iPhone .mov (HEVC) may not play in Chrome or Firefox. For best results set iPhone Settings › Camera › Formats › Most Compatible, or use a YouTube embed.'
-    if (kind === 'model' && file.size > MODEL_WARN) note = `Large model (${fmtSize(file.size)}). Visitors on phones will wait a while: re-export with Draco compression, or hide fasteners/hardware.`
+    if (kind === 'model' && file.size > MODEL_WARN) note = `Large model (${fmtSize(file.size)}, over 25 MB). Visitors on phones will wait a while: in SolidWorks, re-export with Draco compression on, or export a simplified assembly (hide fasteners/hardware).`
     setItems((l) => [...l, { ...base, note }])
 
     try {
@@ -68,8 +69,27 @@ export function MediaManager({ items, setItems, folder, onRemoved }: {
         patch(key, { note: `${fmtSize(file.size)} → ${fmtSize(blob.size)}` })
         const url = await uploadFile(blob, `${folder}/${uuid()}.${ext}`, (p) => patch(key, { progress: p }))
         patch(key, { url, status: 'done' })
+      } else if (kind === 'model') {
+        // STL → GLB in the browser, so the public viewer only ever loads GLB.
+        let glb: Blob = new Blob([file], { type: 'model/gltf-binary' })
+        if (extOf(file) === 'stl') {
+          patch(key, { note: 'Converting STL to GLB…' })
+          const { stlToGlb } = await import('../model')
+          glb = await stlToGlb(file)
+          patch(key, { note: `Converted STL to GLB (${fmtSize(file.size)} → ${fmtSize(glb.size)}). STL has no colors or animation: a GLB export from SolidWorks looks better.` + (note ? ` ${note}` : '') })
+        }
+        const url = await uploadFile(glb, `${folder}/${uuid()}.glb`, (p) => patch(key, { progress: p * 0.9 }))
+        // Poster from the first render, so the page shows something before the 3D viewer loads.
+        const { renderPoster } = await import('../model')
+        const posterBlob = await renderPoster(glb, DEFAULT_ORBIT)
+        let poster_url: string | undefined
+        if (posterBlob) {
+          const ext = posterBlob.type === 'image/webp' ? 'webp' : 'png'
+          poster_url = await uploadFile(posterBlob, `${folder}/${uuid()}-poster.${ext}`)
+        }
+        patch(key, { url, poster_url, status: 'done', progress: 1 })
       } else {
-        const posterBlob = kind === 'video' ? await videoPoster(file) : null
+        const posterBlob = await videoPoster(file)
         const blob = new Blob([file], { type: contentType(file) })
         const total = file.size + (posterBlob?.size ?? 0)
         const url = await uploadFile(blob, `${folder}/${uuid()}.${extOf(file)}`, (p) => patch(key, { progress: (p * file.size) / total }))
@@ -100,6 +120,24 @@ export function MediaManager({ items, setItems, folder, onRemoved }: {
       patch(key, { poster_url: url })
     } catch (e) {
       patch(key, { note: e instanceof Error ? e.message : String(e) })
+    }
+  }
+
+  const [rendering, setRendering] = useState<string | null>(null)
+  const generatePoster = async (item: Item) => {
+    setRendering(item.key)
+    try {
+      const { renderPoster } = await import('../model')
+      const blob = await renderPoster(item.url, DEFAULT_ORBIT)
+      if (!blob) throw new Error("Couldn't render this model in this browser. Upload a poster image instead.")
+      const ext = blob.type === 'image/webp' ? 'webp' : 'png'
+      const url = await uploadFile(blob, `${folder}/${uuid()}-poster.${ext}`)
+      if (item.poster_url) onRemoved([item.poster_url])
+      patch(item.key, { poster_url: url })
+    } catch (e) {
+      patch(item.key, { note: e instanceof Error ? e.message : String(e) })
+    } finally {
+      setRendering(null)
     }
   }
 
@@ -170,6 +208,11 @@ export function MediaManager({ items, setItems, folder, onRemoved }: {
                   {item.type === 'model' && (
                     <input aria-label="Part name" className={inputClass} placeholder="Part name, e.g. Main frame weldment" value={item.part_name ?? ''} onChange={(e) => patch(item.key, { part_name: e.target.value || undefined })} />
                   )}
+                  {item.type === 'model' && (
+                    <button type="button" disabled={rendering !== null} onClick={() => generatePoster(item)} className="inline-flex min-h-11 items-center text-left text-sm font-medium text-muted hover:text-fg disabled:opacity-50">
+                      {rendering === item.key ? 'Rendering poster…' : item.poster_url ? 'Re-render poster from 3D view' : 'Make poster from 3D view'}
+                    </button>
+                  )}
                   {(item.type === 'video' || item.type === 'model') && (
                     <label className="inline-flex min-h-11 cursor-pointer items-center font-mono text-xs uppercase tracking-wider text-muted hover:text-fg">
                       {item.poster_url ? 'Replace poster image' : '+ Poster image'}
@@ -193,9 +236,9 @@ export function MediaManager({ items, setItems, folder, onRemoved }: {
           Add photos, videos or 3D models
         </button>
         <p className="mt-2 text-sm text-muted">
-          <span className="hidden sm:inline">or drag files here. </span>Photos are resized and compressed automatically. Videos up to 50 MB; .glb models up to 50 MB.
+          <span className="hidden sm:inline">or drag files here. </span>Photos are resized and compressed automatically. Videos up to 50 MB. 3D models: .glb (best) or .stl, up to 50 MB.
         </p>
-        <input ref={input} type="file" multiple accept="image/*,video/*,.glb,model/gltf-binary" className="sr-only" tabIndex={-1} onChange={(e) => { addFiles(e.target.files); e.target.value = '' }} />
+        <input ref={input} type="file" multiple accept="image/*,video/*,.glb,.stl,model/gltf-binary,model/stl" className="sr-only" tabIndex={-1} onChange={(e) => { addFiles(e.target.files); e.target.value = '' }} />
       </div>
 
       <div className="mt-4">

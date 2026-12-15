@@ -11,7 +11,7 @@ export function LinkButtons({ links }: { links: ExternalLink[] }) {
             href={l.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md border border-line-strong px-3.5 py-2 text-sm font-medium transition-colors duration-150 hover:border-accent hover:bg-surface"
+            className="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm font-medium transition-colors duration-150 hover:border-fg"
           >
             {l.label}
             <ArrowUpRight className="text-muted" />

@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { parseEmbed } from '../lib/embed'
 import type { MediaItem } from '../types'
-import { CubeIcon, ExpandIcon } from './Icons'
+import { ExpandIcon } from './Icons'
+import { ModelViewer } from './ModelViewer'
 import { Lightbox } from './Lightbox'
 
-const frame = 'overflow-hidden rounded-md border border-line bg-surface'
+const frame = 'overflow-hidden rounded-xl border border-line bg-surface'
 
 function Caption({ item }: { item: MediaItem }) {
   if (!item.caption) return null
-  return <figcaption className="mt-2 font-mono text-xs leading-relaxed text-muted">{item.caption}</figcaption>
+  return <figcaption className="mt-2.5 text-sm leading-relaxed text-muted">{item.caption}</figcaption>
 }
 
 function ImageTile({ item, cropped, onOpen }: { item: MediaItem; cropped: boolean; onOpen: () => void }) {
@@ -22,7 +23,7 @@ function ImageTile({ item, cropped, onOpen }: { item: MediaItem; cropped: boolea
           decoding="async"
           className={`w-full transition-opacity duration-150 group-hover:opacity-90 ${cropped ? 'aspect-[4/3] object-cover' : 'h-auto max-h-[75vh] object-contain'}`}
         />
-        <span aria-hidden className="absolute right-2 top-2 inline-flex size-7 items-center justify-center rounded-sm bg-black/55 text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span aria-hidden className="absolute right-2 top-2 inline-flex size-7 items-center justify-center rounded-full bg-black/55 text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
           <ExpandIcon width={14} height={14} />
         </span>
         <span className="sr-only">Open image{item.caption ? `: ${item.caption}` : ''}</span>
@@ -54,7 +55,7 @@ function EmbedTile({ item }: { item: MediaItem }) {
   const embed = parseEmbed(item.url)
   if (!embed) {
     return (
-      <figure className={`${frame} p-4 font-mono text-xs text-muted`}>
+      <figure className={`${frame} p-4 text-sm text-muted`}>
         Can't embed this link.{' '}
         <a href={item.url} target="_blank" rel="noopener noreferrer" className="link-underline text-fg">Open it</a>
       </figure>
@@ -79,28 +80,20 @@ function EmbedTile({ item }: { item: MediaItem }) {
   )
 }
 
-// Phase 3 replaces this with the interactive <model-viewer>.
 function ModelTile({ item }: { item: MediaItem }) {
   return (
     <figure>
-      <div className={`relative ${frame}`}>
-        {item.poster_url ? (
-          <img src={item.poster_url} alt={item.alt ?? ''} loading="lazy" decoding="async" className="aspect-video w-full object-cover" />
-        ) : (
-          <div className="aspect-video w-full" />
-        )}
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/45 p-4 text-center">
-          <span className="inline-flex size-10 items-center justify-center rounded-md border border-line-strong bg-bg text-fg">
-            <CubeIcon width={20} height={20} />
-          </span>
-          <span className="rounded-sm bg-bg px-2 py-1 font-mono text-xs text-fg">Interactive 3D model · coming soon</span>
-        </div>
-        {item.part_name && (
-          <span className="absolute left-3 top-3 rounded-sm border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-fg">
-            {item.part_name}
-          </span>
-        )}
-      </div>
+      <ModelViewer
+        src={item.url}
+        poster={item.poster_url}
+        alt={item.alt ?? item.caption ?? '3D model'}
+        stageClassName="aspect-[4/3] sm:aspect-[16/10]"
+        corner={
+          item.part_name && (
+            <span className="rounded-full border border-line bg-bg px-2.5 py-1 text-xs font-medium text-fg shadow-sm">{item.part_name}</span>
+          )
+        }
+      />
       <Caption item={item} />
     </figure>
   )

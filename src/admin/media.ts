@@ -10,7 +10,7 @@ export function kindOf(file: File): Kind {
   const name = file.name.toLowerCase()
   if (file.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|heic|heif|avif)$/.test(name)) return 'image'
   if (file.type.startsWith('video/') || /\.(mp4|mov|webm|m4v)$/.test(name)) return 'video'
-  if (name.endsWith('.glb')) return 'model'
+  if (name.endsWith('.glb') || name.endsWith('.stl')) return 'model'
   return 'unsupported'
 }
 

@@ -67,3 +67,12 @@ export interface Update {
   media: MediaItem[]
   published: boolean
 }
+
+/** A build-log entry with its project, for the "latest updates" list on the home page. */
+export interface RecentUpdate {
+  id: string
+  date: string
+  title: string
+  project_slug: string
+  project_title: string
+}

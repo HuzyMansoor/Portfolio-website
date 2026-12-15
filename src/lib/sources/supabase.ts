@@ -57,5 +57,19 @@ export function supabaseSource({ url, key }: { url: string; key: string }): Sour
       if (error) throw error
       return data.map(toUpdate)
     },
+    async getRecentUpdates(limit) {
+      const { data, error } = await db
+        .from('updates')
+        .select('id, date, title, projects!inner(slug, title)')
+        .eq('published', true)
+        .eq('projects.published', true)
+        .order('date', { ascending: false })
+        .order('created_at', { ascending: false })
+        .limit(limit)
+      if (error) throw error
+      return (data as any[]).map((r) => ({
+        id: r.id, date: r.date, title: r.title, project_slug: r.projects.slug, project_title: r.projects.title,
+      }))
+    },
   }
 }

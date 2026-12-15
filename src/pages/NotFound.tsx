@@ -8,7 +8,7 @@ export function NotFound() {
     <>
       <Container className="py-24 sm:py-32">
         <p className="label">Error 404</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight">Nothing here.</h1>
+        <h1 className="title-display mt-3 text-4xl sm:text-5xl">Nothing here.</h1>
         <p className="mt-4 text-muted">That page doesn't exist, or it hasn't been published yet.</p>
         <Link to="/" className="link-underline mt-8 inline-block">Back to all projects</Link>
       </Container>

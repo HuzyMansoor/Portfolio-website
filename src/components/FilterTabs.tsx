@@ -38,14 +38,14 @@ export function FilterTabs({ className = '' }: { className?: string }) {
                 to={o.value === 'all' ? '/' : `/?type=${o.value}`}
                 preventScrollReset={pathname === '/'}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative inline-flex items-center gap-2 px-2.5 font-mono text-xs uppercase tracking-wider transition-colors duration-150 sm:px-3 ${
+                className={`relative inline-flex items-center gap-1.5 px-2.5 text-sm font-medium transition-colors duration-150 sm:px-3 ${
                   isActive
-                    ? 'text-fg after:absolute after:inset-x-2.5 after:-bottom-px after:h-0.5 after:bg-accent sm:after:inset-x-3'
+                    ? 'text-fg after:absolute after:inset-x-2.5 after:-bottom-px after:h-0.5 after:rounded-full after:bg-accent sm:after:inset-x-3'
                     : 'text-muted hover:text-fg'
                 }`}
               >
                 {o.label}
-                {n !== null && <span className="tabular-nums text-muted">{String(n).padStart(2, '0')}</span>}
+                {n !== null && <span className="data text-xs text-muted">{n}</span>}
               </Link>
             </li>
           )

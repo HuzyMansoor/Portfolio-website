@@ -5,8 +5,8 @@ import { FilterTabs } from './FilterTabs'
 import { ThemeToggle } from './ThemeToggle'
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
-  `relative inline-flex h-full items-center font-mono text-xs uppercase tracking-wider transition-colors duration-150 hover:text-fg ${
-    isActive ? 'text-fg after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-accent' : 'text-muted'
+  `relative inline-flex h-full items-center text-sm font-medium transition-colors duration-150 hover:text-fg ${
+    isActive ? 'text-fg after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:rounded-full after:bg-accent' : 'text-muted'
   }`
 
 // One bar on desktop: name · filters · About · theme.
@@ -16,7 +16,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-line bg-bg">
       <Container className="flex flex-wrap items-stretch sm:h-16 sm:flex-nowrap">
         <div className="flex h-14 items-center sm:h-auto">
-          <Link to="/" className="whitespace-nowrap font-semibold tracking-tight">
+          <Link to="/" className="whitespace-nowrap font-display text-lg font-semibold tracking-tight">
             {site.name}
           </Link>
         </div>
