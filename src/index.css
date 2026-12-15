@@ -85,6 +85,38 @@
     color: var(--muted);
   }
 
+  /* Your name: serif display face (Playfair Display). */
+  .name-display {
+    font-family: "Playfair Display Variable", "Playfair Display", Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  /* Home intro: serif body face (EB Garamond). */
+  .intro-serif {
+    font-family: "EB Garamond Variable", "EB Garamond", Georgia, "Times New Roman", serif;
+    font-size: 1.3rem;
+    line-height: 1.55;
+    letter-spacing: 0.005em;
+  }
+  @media (min-width: 40rem) {
+    .intro-serif { font-size: 1.4rem; }
+  }
+  /* Name on the home page links to About: lifts and turns accent on hover. */
+  .name-link {
+    display: inline-block;
+    transform-origin: left center;
+    transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1), color 200ms, text-shadow 250ms;
+  }
+  @media (hover: hover) {
+    .name-link:hover {
+      transform: scale(1.05) translateY(-2px);
+      color: var(--accent);
+      text-shadow: 0 6px 18px color-mix(in oklab, var(--accent) 30%, transparent);
+    }
+  }
+  .name-link:active { transform: scale(1.02); }
+
   .link-underline {
     text-decoration: underline;
     text-decoration-color: var(--accent);

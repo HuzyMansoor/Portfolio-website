@@ -17,7 +17,7 @@ const artifactHtml: Plugin = {
     <meta name="claude:search" content="A personal engineering portfolio preview with a filterable grid of physical and digital projects. Each project page has a role summary, a specs table or tech stack, and a dated build-log timeline with photos, video and a 3D model placeholder. Clean typographic design with monospace labels, an orange accent and a dark and light theme toggle." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap" />`,
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:wght@400..900&family=EB+Garamond:wght@400..800&family=JetBrains+Mono:wght@100..800&display=swap" />`,
     ),
 }
 
@@ -27,7 +27,14 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwindcss(), ...(artifact ? [artifactHtml] : [])],
     base: artifact ? './' : '/',
     resolve: artifact
-      ? { alias: { '@fontsource-variable/inter': empty, '@fontsource-variable/jetbrains-mono': empty } }
+      ? {
+          alias: {
+            '@fontsource-variable/inter': empty,
+            '@fontsource-variable/jetbrains-mono': empty,
+            '@fontsource-variable/playfair-display': empty,
+            '@fontsource-variable/eb-garamond': empty,
+          },
+        }
       : undefined,
     build: { outDir: artifact ? 'dist-artifact' : 'dist' },
   }

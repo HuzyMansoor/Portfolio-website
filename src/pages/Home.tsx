@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Container } from '../components/Container'
 import { useFilter } from '../components/FilterTabs'
 import { ProjectCard } from '../components/ProjectCard'
@@ -19,8 +20,10 @@ export function Home() {
     <Container>
       <section className="py-16 sm:py-24">
         <p className="label">Projects &amp; build log</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">{site.name}</h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{site.intro}</p>
+        <h1 className="name-display mt-4 text-4xl sm:text-6xl">
+          <Link to="/about" className="name-link">{site.name}</Link>
+        </h1>
+        <p className="intro-serif mt-5 max-w-xl text-muted">{site.intro}</p>
       </section>
 
       <section aria-labelledby="work-heading">
