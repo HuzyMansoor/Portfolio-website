@@ -100,7 +100,7 @@ Create `.env.seed` with just the secret key line (both files are git-ignored).
 ### 7. Copy your content into Supabase
 
 ```bash
-npm run seed -- --no-samples   # or without the flag to include the sample project
+npm run seed
 ```
 
 It uploads every file referenced from `public/media/`, rewrites the URLs, and inserts the rows. Projects whose slug already exists are skipped (`--replace` overwrites them). **Delete `.env.seed` afterwards.**

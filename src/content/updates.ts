@@ -75,27 +75,4 @@ export const updates: Update[] = [
     ],
     published: true,
   },
-
-  // ---------------- Sample digital project (delete with the project) ----------------
-  {
-    id: 'u-sample-1',
-    project_id: 'p-sample-digital',
-    date: '2025-09-14',
-    title: 'First working prototype',
-    body: `Sample update. Markdown works here: **bold**, \`inline code\`, [links](https://example.com) and lists.
-
-- Set up the project and database schema
-- Built the inventory list view`,
-    media: [{ type: 'image', url: '/media/sample/screen-1.svg', alt: 'Placeholder: wireframe of the inventory screen', caption: 'Inventory list view' }],
-    published: true,
-  },
-  {
-    id: 'u-sample-2',
-    project_id: 'p-sample-digital',
-    date: '2025-11-30',
-    title: 'Launched v1',
-    body: 'Sample update with a short screen recording. Videos play inline, muted, with controls.',
-    media: [{ type: 'video', url: '/media/sample/demo-placeholder.mp4', poster_url: '/media/sample/demo-poster.svg', caption: 'Demo recording (placeholder)' }],
-    published: true,
-  },
 ]

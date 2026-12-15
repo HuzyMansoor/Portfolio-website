@@ -22,12 +22,12 @@
 }
 
 .dark {
-  --bg: #0D0E10;
-  --surface: #16181B;
+  --bg: #1C1D20;              /* soft charcoal grey, not black */
+  --surface: #25272B;
   --fg: #ECEDEF;
   --muted: #9BA2AB;
-  --border: #25282D;
-  --border-strong: #3B4047;
+  --border: #33363C;
+  --border-strong: #4A4F57;
 }
 
 @theme inline {
@@ -241,23 +241,9 @@
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
-/* Home entrance (see useIntro in Home.tsx). The classes only exist while it plays,
-   so the resting layout is identical with or without it. */
+/* Word masks for the home welcome line (HomeStory.tsx). */
 .intro-mask { display: inline-block; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
 .intro-word { display: inline-block; }
-@keyframes intro-rise { from { opacity: 0; transform: translateY(14px); } }
-@keyframes intro-word { from { transform: translateY(110%); } }
-@keyframes intro-stage {
-  from { opacity: 0; clip-path: inset(7% 7% 7% 7% round 1.5rem); transform: scale(1.025); }
-  to { clip-path: inset(0 0 0 0 round 1.5rem); }
-}
-.intro .intro-item { animation: intro-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both; }
-.intro .intro-mask { overflow: hidden; }
-.intro .intro-word { animation: intro-word 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both; }
-.intro .intro-stage { animation: intro-stage 1100ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both; }
-@media (prefers-reduced-motion: reduce) {
-  .intro .intro-item, .intro .intro-word, .intro .intro-stage { animation: none !important; }
-}
 
 /* Project dropdowns under the All / Physical / Digital tabs (FilterTabs.tsx). */
 .navdd { position: absolute; top: 100%; z-index: 50; width: 18.5rem; max-width: calc(100vw - 2rem); padding-top: 8px; will-change: opacity, transform; }
@@ -302,3 +288,57 @@
 .letter-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 @keyframes letter-in { from { opacity: 0; transform: translateY(12px); } }
 .letter-sent { animation: letter-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ---------- Home: scroll story (src/components/HomeStory.tsx) ---------- */
+/* Parts fade and rise in as they scroll into view (only when motion is allowed). */
+.story-motion .reveal-up {
+  transition: opacity 800ms ease var(--d, 0ms), transform 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms), filter 800ms ease var(--d, 0ms);
+}
+.story-motion .reveal-up:not(.is-in) { opacity: 0; transform: translateY(32px); filter: blur(8px); }
+
+/* "Welcome, my name is Huzayfah": each word rises from behind a line. */
+.story-motion .story-words .intro-mask { overflow: hidden; }
+.story-motion .story-words .intro-word { transition: transform 1000ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms); }
+.story-motion .story-words:not(.is-in) .intro-word { transform: translateY(110%); }
+
+/* Scroll cue: a short line with a dot running down it. */
+.scroll-cue { position: relative; display: inline-block; width: 1px; height: 28px; background: var(--border-strong); overflow: hidden; }
+.scroll-cue::after { content: ""; position: absolute; left: -1px; top: -6px; width: 3px; height: 6px; border-radius: 2px; background: var(--accent); animation: scroll-cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes scroll-cue { 0% { transform: translateY(0); } 70%, 100% { transform: translateY(36px); } }
+
+/* Typewriter: the full text sits invisibly underneath so nothing jumps while typing. */
+.tw-stack { display: grid; }
+.tw-stack > * { grid-area: 1 / 1; }
+.tw-ghost { visibility: hidden; }
+.tw-caret { display: inline-block; width: 2px; height: 0.95em; margin-left: 3px; vertical-align: -0.1em; background: var(--accent); animation: tw-blink 1s steps(1) infinite; }
+.tw-caret.is-done { animation: tw-blink 1s steps(1) 3, tw-fade 400ms ease 3s forwards; }
+@keyframes tw-blink { 50% { opacity: 0; } }
+@keyframes tw-fade { to { opacity: 0; } }
+
+/* Floating 3D cards for digital projects. --p is scroll position (-1..1), --mx/--my the mouse (-1..1). */
+.fc { position: relative; aspect-ratio: 5 / 4; perspective: 1600px; --p: 0; --mx: 0; --my: 0; }
+.fc-scene { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(4deg - var(--my) * 5deg)) rotateY(calc(var(--mx) * 7deg)); transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+.fc-card { position: absolute; top: 50%; left: 50%; width: 56%; aspect-ratio: 16 / 10; transform-style: preserve-3d; transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms), opacity 800ms ease var(--d, 0ms); }
+.fc.is-live .fc-card { transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease; }
+.fc-front { transform: translate(-50%, -50%) translate3d(calc(var(--p) * -3%), calc(var(--p) * -18px), 90px) rotateY(calc(var(--p) * -12deg)); }
+.fc-left { transform: translate(-50%, -50%) translate3d(calc(-50% - var(--p) * 8%), calc(-38% + var(--p) * 28px), -70px) rotateY(calc(18deg + var(--p) * 12deg)) rotateZ(-5deg); }
+.fc-right { transform: translate(-50%, -50%) translate3d(calc(50% + var(--p) * 8%), calc(38% - var(--p) * 28px), -30px) rotateY(calc(-18deg + var(--p) * 12deg)) rotateZ(4deg); }
+@media (max-width: 639px) {
+  .fc-left { transform: translate(-50%, -50%) translate3d(calc(-38% - var(--p) * 6%), calc(-34% + var(--p) * 20px), -70px) rotateY(calc(18deg + var(--p) * 12deg)) rotateZ(-5deg); }
+  .fc-right { transform: translate(-50%, -50%) translate3d(calc(38% + var(--p) * 6%), calc(34% - var(--p) * 20px), -30px) rotateY(calc(-18deg + var(--p) * 12deg)) rotateZ(4deg); }
+}
+.story-motion .fc:not(.is-in) .fc-card { opacity: 0; transform: translate(-50%, -38%) translateZ(-260px) rotateX(24deg); }
+.fc-face { width: 100%; height: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: 1rem; background: var(--bg); box-shadow: 0 2px 4px rgb(0 0 0 / 0.04), 0 30px 60px -24px rgb(0 0 0 / 0.32); animation: fc-float 7s ease-in-out infinite; }
+.fc-left .fc-face { animation-duration: 8s; animation-delay: -2s; }
+.fc-right .fc-face { animation-duration: 9s; animation-delay: -5s; }
+.fc-surface { background: var(--surface); }
+.dark .fc-face { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 30px 60px -20px rgb(0 0 0 / 0.7); }
+@keyframes fc-float { 50% { translate: 0 -10px; } }
+@media (prefers-reduced-motion: reduce) {
+  .fc-scene, .fc-card { transition: none; }
+  .fc-face { animation: none; }
+}
+
+/* Auto-scroll button, bottom right, only while the story is on screen. */
+.tour-control { position: fixed; right: 1.25rem; bottom: max(1.25rem, env(safe-area-inset-bottom)); z-index: 30; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 300ms ease, transform 300ms ease; }
+.tour-control.is-visible { opacity: 1; transform: none; pointer-events: auto; }

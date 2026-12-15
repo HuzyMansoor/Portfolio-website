@@ -42,15 +42,17 @@ export const projects: Project[] = [
     title: 'BrokeBites',
     type: 'digital',
     status: 'in progress', // [placeholder: 'in progress', 'complete' or 'paused']
-    tagline: '[One line: what BrokeBites does and who it is for.]',
+    tagline: 'An app that helps college students cook food they actually enjoy, without blowing their budget.',
     summary:
-      '[2–3 sentences: the problem BrokeBites solves, who uses it, and where it stands now ' +
-      '(idea, prototype, launched, number of users).]',
+      'Most students end up choosing between expensive takeout and another week of instant noodles. ' +
+      'BrokeBites is built for college students who want an affordable way to learn how to cook: cheap recipes, ' +
+      'simple steps, and meals that are actually worth eating. It also helps you keep your food spending on budget. ' +
+      '[Add where it stands now: idea, prototype or launched.]',
     cover_image: '/media/brokebites/cover.svg',
     cover_alt: 'Placeholder cover with the BrokeBites name',
     start_date: '2026-01-01', // [placeholder: real start date]
     tags: ['[e.g. Web app]', '[e.g. Mobile]'],
-    my_role: '[e.g. Solo founder: design, frontend and backend.]',
+    my_role: 'Solo founder. I design, build and run BrokeBites on my own.',
     my_contributions: [
       '[What you designed]',
       '[What you built]',
@@ -62,30 +64,5 @@ export const projects: Project[] = [
     tech_stack: ['[e.g. React]', '[e.g. Supabase]'],
     sort_order: 2,
     published: true,
-  },
-  {
-    id: 'p-sample-digital',
-    slug: 'sample-digital-project',
-    title: 'Shop Inventory App',
-    type: 'digital',
-    status: 'complete',
-    tagline: 'Sample digital project: shows the layout for apps, websites and SaaS. Delete me.',
-    summary:
-      'This is sample content so you can see how a digital project looks: tech stack chips instead of a specs table, ' +
-      'and link buttons for the live app and the repo. Delete this entry (and its updates) from src/content when you add a real one.',
-    cover_image: '/media/sample/cover.svg',
-    cover_alt: 'Placeholder wireframe of a web app dashboard',
-    start_date: '2025-09-01',
-    tags: ['Web app', 'Sample'],
-    my_role: 'Solo: design, frontend and backend.',
-    my_contributions: ['Designed the UI', 'Built the frontend and API', 'Deployed and maintained it'],
-    external_links: [
-      { label: 'Live app', url: 'https://example.com' },
-      { label: 'Repo', url: 'https://github.com' },
-    ],
-    tech_stack: ['React', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Vercel'],
-    sort_order: 3,
-    published: true,
-    sample: true,
   },
 ]
