@@ -84,6 +84,7 @@ Find them in **Project Settings** → **API Keys** (the URL is under **Project S
 | --- | --- | --- | --- |
 | Project URL | `https://abcd1234.supabase.co` | `VITE_SUPABASE_URL` in `.env.local` **and** Vercel | Yes |
 | Publishable key | `sb_publishable_…` (older projects: "anon public" key) | `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env.local` **and** Vercel | Yes. RLS protects the data |
+| Admin email | the email from step 4 | `VITE_ADMIN_EMAIL` in `.env.local` **and** Vercel (optional) | Yes. It's only a username; the password is what protects the account |
 | Secret key | `sb_secret_…` (older projects: "service_role" key) | `SUPABASE_SECRET_KEY` in `.env.seed`, **your machine only** | **NO. Never.** |
 
 The secret key bypasses every security rule. Never prefix it with `VITE_` (that would ship it to every visitor), never put it in Vercel, never commit it. The site and admin portal don't use it; only `npm run seed` does, once.
@@ -108,7 +109,7 @@ It uploads every file referenced from `public/media/`, rewrites the URLs, and in
 ## Vercel (when you deploy)
 
 1. Import the repo in Vercel. Framework preset: Vite (build `npm run build`, output `dist`).
-2. **Settings** → **Environment Variables**: add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for Production and Preview. Nothing else.
+2. **Settings** → **Environment Variables**: add `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` and (optional) `VITE_ADMIN_EMAIL` for Production and Preview. Nothing else. Never the password, never the secret key.
 3. `vercel.json` rewrites every route to `index.html`, so `/projects/go-kart` and `/admin` work on refresh.
 4. Optional: Supabase **Authentication** → **URL Configuration** → set **Site URL** to your Vercel URL.
 
@@ -116,7 +117,11 @@ It uploads every file referenced from `public/media/`, rewrites the URLs, and in
 
 ## Posting an update (admin portal)
 
-Go to `/admin` (bookmark it on your phone; it's not linked anywhere on the site).
+Two ways in:
+- **Hidden shortcut:** tap your name in the top bar **6 times quickly**. A sign-in box with a key appears; enter your admin password and it opens the portal. If you're already signed in on that device, it skips straight to the portal. With `VITE_ADMIN_EMAIL` set it asks for the password only; without it, email and password.
+- **Direct:** go to `/admin` (bookmark it on your phone).
+
+The password is your Supabase admin account's password (step 4). It is checked by Supabase and is **not stored in the site's code**: anything in the code is downloadable by every visitor. To change it later, change it in Supabase, not in the code. The shortcut only hides the door; the password and the database rules are what actually lock it.
 
 - **New update** → pick the project, date (defaults to today), title, body in Markdown (Write/Preview tabs on phones, side by side on desktop).
 - **Media**: tap "Add photos, videos or 3D models" or drag files in.
