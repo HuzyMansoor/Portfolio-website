@@ -59,7 +59,7 @@ export function FilterTabs({ className = '' }: { className?: string }) {
 
   return (
     <nav ref={navRef} aria-label="Filter projects by type" className={className}>
-      <ul className="flex h-full items-stretch gap-1">
+      <ul className="flex h-full items-stretch gap-3 sm:gap-5">
         {options.map((o) => {
           const isActive = o.value === active
           const isOpen = open === o.value

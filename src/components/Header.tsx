@@ -41,7 +41,13 @@ export function Header() {
           </Link>
         </div>
         <FilterTabs className="order-3 -mx-2.5 h-11 w-[calc(100%+1.25rem)] border-t border-line sm:order-none sm:mx-0 sm:ml-10 sm:h-auto sm:w-auto sm:border-t-0" />
-        <div className="ml-auto flex h-14 items-center gap-5 sm:h-auto sm:gap-6">
+        <div className="ml-auto flex h-14 items-center gap-3 sm:h-auto sm:gap-6">
+          <a
+            href={site.contact.find((c) => c.label === 'Email')?.href ?? 'mailto:huzayfahmansoor@gmail.com'}
+            className="inline-flex items-center whitespace-nowrap rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-accent-ink pop sm:px-4"
+          >
+            Contact<span className="hidden sm:inline">&nbsp;Huzayfah</span>
+          </a>
           <nav aria-label="Main" className="flex h-full">
             <NavLink to="/about" className={navClass}>About</NavLink>
           </nav>
