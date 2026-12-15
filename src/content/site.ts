@@ -3,8 +3,8 @@
 export const site = {
   name: 'Huzayfah Mansoor',
   intro:
-    'I study and build with AI, making apps, websites and SaaS products. This site is where I document every project I take on, ' +
-    'on the computer and off it, from code to a go-kart built from scratch with friends. Every step of the process is here.',
+    'I study and build with AI, making apps, websites and SaaS products. ' +
+    'This is where I document every project, from code to a go-kart built from scratch with friends.',
   /**
    * The 3D model on the home page. Put a GLB in public/media/ (see README: "Exporting
    * from SolidWorks") and point `src` at it. `poster` is the still image shown while it

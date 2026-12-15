@@ -81,6 +81,29 @@ function useReveal(root: RefObject<HTMLElement | null>, deps: unknown[]) {
   }, deps) // eslint-disable-line react-hooks/exhaustive-deps
 }
 
+// ---------- welcome line ----------
+/** When each part of the welcome line starts (ms after load). The tour waits for all of it. */
+const WELCOME = { welcome: 300, myNameIs: 2000, name: 3300, underline: 4700, cue: 5400, tourStart: 6800 }
+
+/** Splits text into letters that each fade, rise and un-blur in turn. Words never break mid-word. */
+function Letters({ text, start, step }: { text: string; start: number; step: number }) {
+  let i = 0
+  return (
+    <>
+      {text.split(' ').map((word, w, words) => (
+        <span key={w}>
+          <span className="lt-word">
+            {Array.from(word).map((ch) => (
+              <span key={i} className="lt" style={delay(start + step * i++)}>{ch}</span>
+            ))}
+          </span>
+          {w < words.length - 1 && (i++, ' ')}
+        </span>
+      ))}
+    </>
+  )
+}
+
 // ---------- typewriter ----------
 /** Types `text` once it's on screen. Tap to finish; scrolling past finishes it too. */
 function Typewriter({ text, animate, onDone, className }: { text: string; animate: boolean; onDone: () => void; className?: string }) {
@@ -99,12 +122,12 @@ function Typewriter({ text, animate, onDone, className }: { text: string; animat
     state.current = 'typing'
     let i = 0
     let next = performance.now()
-    const pause = (c: string) => (c === ',' ? 120 : c === '.' || c === '?' || c === '!' ? 300 : 0)
+    const pause = (c: string) => (c === ',' ? 260 : c === '.' || c === '?' || c === '!' ? 560 : 0)
     const tick = (now: number) => {
       if (state.current !== 'typing') return
       while (now >= next && i < text.length) {
         i += 1
-        next += 17 + pause(text[i - 1])
+        next += 45 + pause(text[i - 1])
       }
       setN(i)
       if (i < text.length) requestAnimationFrame(tick)
@@ -358,7 +381,7 @@ function useTour(root: RefObject<HTMLElement | null>, typed: RefObject<Promise<v
     for (let i = first; i < stops.length; i++) {
       if (!(await scrollTo(targetY(stops[i])))) return
       if (stops[i].dataset.stop === 'typewriter') {
-        await Promise.race([typed.current, sleep(12000)])
+        await Promise.race([typed.current, sleep(25000)])
         if (t.cancelled || !(await sleep(1400))) return
       } else if (i < stops.length - 1 && !(await sleep(Number(stops[i].dataset.dwell ?? 2000)))) return
     }
@@ -372,7 +395,7 @@ function useTour(root: RefObject<HTMLElement | null>, typed: RefObject<Promise<v
       return
     }
     tourPlayed = true
-    const timer = setTimeout(() => { if (!token.current.cancelled) run(false) }, 2600)
+    const timer = setTimeout(() => { if (!token.current.cancelled) run(false) }, WELCOME.tourStart)
     return () => clearTimeout(timer)
   }, [enabled, run])
 
@@ -434,27 +457,26 @@ export function HomeStory() {
   }, [])
 
   const firstName = site.name.split(' ')[0]
-  const words = ['Welcome,', 'my', 'name', 'is']
 
   return (
     <div ref={root} className={animate ? 'story story-motion' : 'story'}>
-      {/* 1. Welcome */}
+      {/* 1. Welcome: letter by letter, slowly. "Welcome," then "my name is", then the name and an underline. */}
       <Container>
         <section aria-labelledby="hero-name" className="flex min-h-[calc(100svh-7rem)] flex-col justify-center py-16 sm:min-h-[calc(100svh-4.5rem)]">
-          <h1 id="hero-name" data-reveal className="story-words name-display text-[clamp(3rem,10vw,7.5rem)] leading-[1.04]">
-            {words.map((w, i) => (
-              <span key={w}>
-                <span className="intro-mask"><span className="intro-word" style={delay(120 + i * 110 + (i > 0 ? 220 : 0))}>{w}</span></span>
-                {i === 0 ? <br /> : ' '}
-              </span>
-            ))}
-            <span className="intro-mask">
-              <span className="intro-word" style={delay(900)}>
-                <Link to="/about" viewTransition style={{ viewTransitionName: 'site-name' }} className="name-link text-accent">{firstName}</Link>
-              </span>
+          <h1 id="hero-name" data-reveal className="story-words name-display text-[clamp(3rem,10vw,7.5rem)] leading-[1.08]">
+            <span className="sr-only">Welcome, my name is </span>
+            <span aria-hidden>
+              <Letters text="Welcome," start={WELCOME.welcome} step={70} />
+              <br />
+              <Letters text="my name is" start={WELCOME.myNameIs} step={55} />{' '}
             </span>
+            <Link to="/about" viewTransition aria-label={firstName} style={{ viewTransitionName: 'site-name' }} className="name-link text-accent">
+              <span aria-hidden className="lt-name" style={{ '--sweep': `${WELCOME.underline}ms` } as CSSProperties}>
+                <Letters text={firstName} start={WELCOME.name} step={85} />
+              </span>
+            </Link>
           </h1>
-          <div data-reveal className="reveal-up mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted" style={delay(1500)}>
+          <div data-reveal className="reveal-up mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted" style={delay(WELCOME.cue)}>
             <span className="inline-flex items-center gap-3">
               <span aria-hidden className="scroll-cue" />
               Scroll to explore

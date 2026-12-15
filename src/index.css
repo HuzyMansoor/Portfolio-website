@@ -241,10 +241,6 @@
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
-/* Word masks for the home welcome line (HomeStory.tsx). */
-.intro-mask { display: inline-block; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
-.intro-word { display: inline-block; }
-
 /* Project dropdowns under the All / Physical / Digital tabs (FilterTabs.tsx). */
 .navdd { position: absolute; top: 100%; z-index: 50; width: 18.5rem; max-width: calc(100vw - 2rem); padding-top: 8px; will-change: opacity, transform; }
 .navdd-panel { border: 1px solid var(--border); background: var(--bg); border-radius: 14px; padding: 6px; box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 4px 8px -2px rgb(0 0 0 / .05), 0 18px 44px -14px rgb(0 0 0 / .22); }
@@ -297,9 +293,15 @@
 .story-motion .reveal-up:not(.is-in) { opacity: 0; transform: translateY(32px); filter: blur(8px); }
 
 /* "Welcome, my name is Huzayfah": each word rises from behind a line. */
-.story-motion .story-words .intro-mask { overflow: hidden; }
-.story-motion .story-words .intro-word { transition: transform 1000ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms); }
-.story-motion .story-words:not(.is-in) .intro-word { transform: translateY(110%); }
+/* Welcome line: letters fade up out of a blur one after another, then the name gets an underline. */
+.lt-word { display: inline-block; white-space: nowrap; }
+.lt { display: inline-block; }
+.story-motion .lt { transition: opacity 1100ms ease var(--d, 0ms), transform 1400ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms), filter 1200ms ease var(--d, 0ms); }
+.story-motion .story-words:not(.is-in) .lt { opacity: 0; transform: translateY(0.35em); filter: blur(12px); }
+.lt-name { position: relative; display: inline-block; }
+.lt-name::after { content: ""; position: absolute; left: 0.02em; right: 0.04em; bottom: -0.12em; height: max(3px, 0.05em); border-radius: 9999px; background: currentColor; transform-origin: left; }
+.story-motion .lt-name::after { transition: transform 1100ms cubic-bezier(0.65, 0, 0.35, 1) var(--sweep, 0ms); }
+.story-motion .story-words:not(.is-in) .lt-name::after { transform: scaleX(0); }
 
 /* Scroll cue: a short line with a dot running down it. */
 .scroll-cue { position: relative; display: inline-block; width: 1px; height: 28px; background: var(--border-strong); overflow: hidden; }
