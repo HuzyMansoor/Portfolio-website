@@ -37,6 +37,33 @@ export const projects: Project[] = [
     published: true,
   },
   {
+    id: 'p-brokebites',
+    slug: 'brokebites',
+    title: 'BrokeBites',
+    type: 'digital',
+    status: 'in progress', // [placeholder: 'in progress', 'complete' or 'paused']
+    tagline: '[One line: what BrokeBites does and who it is for.]',
+    summary:
+      '[2–3 sentences: the problem BrokeBites solves, who uses it, and where it stands now ' +
+      '(idea, prototype, launched, number of users).]',
+    cover_image: '/media/brokebites/cover.svg',
+    cover_alt: 'Placeholder cover with the BrokeBites name',
+    start_date: '2026-01-01', // [placeholder: real start date]
+    tags: ['[e.g. Web app]', '[e.g. Mobile]'],
+    my_role: '[e.g. Solo founder: design, frontend and backend.]',
+    my_contributions: [
+      '[What you designed]',
+      '[What you built]',
+      '[A result: users, launch, something you learned]',
+    ],
+    external_links: [
+      { label: 'Live app', url: 'https://example.com/brokebites' }, // [placeholder URL]
+    ],
+    tech_stack: ['[e.g. React]', '[e.g. Supabase]'],
+    sort_order: 2,
+    published: true,
+  },
+  {
     id: 'p-sample-digital',
     slug: 'sample-digital-project',
     title: 'Shop Inventory App',
@@ -57,7 +84,7 @@ export const projects: Project[] = [
       { label: 'Repo', url: 'https://github.com' },
     ],
     tech_stack: ['React', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Vercel'],
-    sort_order: 2,
+    sort_order: 3,
     published: true,
     sample: true,
   },

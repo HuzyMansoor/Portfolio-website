@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <rect width="1600" height="1000" fill="#EEF0F2"/>
+  <g fill="none" stroke="#C9CED4" stroke-width="2">
+    <rect x="1010" y="140" width="380" height="760" rx="56" fill="#F7F8F9"/>
+    <line x1="1150" y1="178" x2="1250" y2="178" stroke-linecap="round" stroke-width="6"/>
+    <rect x="1050" y="240" width="300" height="160" rx="18"/>
+    <line x1="1050" y1="450" x2="1350" y2="450"/>
+    <line x1="1050" y1="500" x2="1290" y2="500"/>
+    <line x1="1050" y1="550" x2="1320" y2="550"/>
+    <rect x="1050" y="610" width="140" height="120" rx="14"/>
+    <rect x="1210" y="610" width="140" height="120" rx="14"/>
+    <rect x="1050" y="780" width="300" height="64" rx="32"/>
+  </g>
+  <text x="200" y="500" font-family="Georgia, 'Times New Roman', serif" font-size="120" fill="#1B1F24">BrokeBites</text>
+  <text x="204" y="580" font-family="ui-monospace, Menlo, monospace" font-size="30" letter-spacing="4" fill="#6B737C">[PLACEHOLDER COVER: ADD A SCREENSHOT]</text>
+</svg>

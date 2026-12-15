@@ -25,7 +25,9 @@ async function getFeaturedProject() {
   const active = pool.filter((p) => p.status === 'in progress')
   if (active.length) pool = active
   const lastActivity = (p: (typeof projects)[number]) => updates.find((u) => u.project_slug === p.slug)?.date ?? p.start_date ?? ''
-  return pool.slice().sort((a, b) => lastActivity(b).localeCompare(lastActivity(a)))[0] ?? null
+  // A project with a build log beats one that has none yet, then the most recent activity wins.
+  const hasLog = (p: (typeof projects)[number]) => (updates.some((u) => u.project_slug === p.slug) ? 1 : 0)
+  return pool.slice().sort((a, b) => hasLog(b) - hasLog(a) || lastActivity(b).localeCompare(lastActivity(a)))[0] ?? null
 }
 
 // Entrance: on the first visit to the home page in this page load, the hero
