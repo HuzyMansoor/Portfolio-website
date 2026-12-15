@@ -11,7 +11,7 @@ import { CloseIcon } from './Icons'
 // database's security rules still decide what that account can change.
 // Supabase also rate-limits sign-in attempts, so guessing isn't practical.
 
-const adminEmail = import.meta.env.VITE_ADMIN_EMAIL?.trim() || ''
+const adminEmail = (import.meta.env.MODE === 'artifact' ? '' : import.meta.env.VITE_ADMIN_EMAIL?.trim()) || ''
 
 export function AdminGate({ onClose }: { onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
