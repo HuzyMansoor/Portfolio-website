@@ -14,6 +14,8 @@ const routes: RouteObject[] = [
       { path: '*', element: <NotFound /> },
     ],
   },
+  // Admin portal: separate layout, lazy-loaded, not linked from the public site.
+  { path: '/admin/*', lazy: () => import('./admin/AdminApp') },
 ]
 
 // The artifact preview runs in a sandboxed frame that doesn't pass URL paths through, so it keeps history in memory.

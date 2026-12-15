@@ -1,55 +1,46 @@
-import { useSearchParams } from 'react-router-dom'
 import { Container } from '../components/Container'
-import { FilterTabs, type Filter } from '../components/FilterTabs'
+import { useFilter } from '../components/FilterTabs'
 import { ProjectCard } from '../components/ProjectCard'
 import { site } from '../content/site'
-import { useTitle } from '../lib/useTitle'
 import { getProjects } from '../lib/data'
 import { useAsync } from '../lib/useAsync'
+import { useTitle } from '../lib/useTitle'
+
+const headings = { all: 'All projects', physical: 'Physical projects', digital: 'Digital projects' }
 
 export function Home() {
   useTitle()
-  const [params] = useSearchParams()
-  const raw = params.get('type')
-  const active: Filter = raw === 'physical' || raw === 'digital' ? raw : 'all'
+  const active = useFilter()
   const state = useAsync(() => getProjects(), [])
-
   const all = state.status === 'ready' ? state.data : []
   const shown = active === 'all' ? all : all.filter((p) => p.type === active)
-  const counts = {
-    all: all.length,
-    physical: all.filter((p) => p.type === 'physical').length,
-    digital: all.filter((p) => p.type === 'digital').length,
-  }
 
   return (
-    <>
-      <Container>
-        <section className="py-16 sm:py-24">
-          <p className="label">Projects &amp; build log</p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">{site.name}</h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{site.intro}</p>
-        </section>
+    <Container>
+      <section className="py-16 sm:py-24">
+        <p className="label">Projects &amp; build log</p>
+        <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">{site.name}</h1>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{site.intro}</p>
+      </section>
 
-        <section aria-labelledby="work-heading">
-          <h2 id="work-heading" className="sr-only">Projects</h2>
-          <div className="mb-8 border-b border-line">
-            <FilterTabs active={active} counts={counts} />
-          </div>
-
-          {state.status === 'error' && <p className="font-mono text-sm text-muted">Couldn't load projects.</p>}
-          {state.status === 'ready' && shown.length === 0 && (
-            <p className="font-mono text-sm text-muted">Nothing here yet.</p>
+      <section aria-labelledby="work-heading">
+        <div className="mb-6 flex items-baseline justify-between border-b border-line pb-3">
+          <h2 id="work-heading" className="label">{headings[active]}</h2>
+          {state.status === 'ready' && (
+            <span className="font-mono text-xs tabular-nums text-muted">{String(shown.length).padStart(2, '0')}</span>
           )}
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {shown.map((p) => (
-              <li key={p.id}>
-                <ProjectCard project={p} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      </Container>
-    </>
+        </div>
+
+        {state.status === 'error' && <p className="font-mono text-sm text-muted">Couldn't load projects.</p>}
+        {state.status === 'ready' && shown.length === 0 && <p className="font-mono text-sm text-muted">Nothing here yet.</p>}
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {shown.map((p) => (
+            <li key={p.id}>
+              <ProjectCard project={p} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    </Container>
   )
 }

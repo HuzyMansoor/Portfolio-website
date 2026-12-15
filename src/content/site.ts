@@ -1,8 +1,10 @@
 // Your personal details, used across the site. Edit here, not in the components.
 
 export const site = {
-  name: '[YOUR FULL NAME]',
-  intro: 'I design and build things, from a go-kart in the shop to software on the web. This is the log.',
+  name: 'Huzayfah Mansoor',
+  intro:
+    'I design parts in SolidWorks, build them in the shop and ship software for the web. ' +
+    'This is my build log: every project documented as it happens, from the first sketch to the finished thing.',
   bio: [
     '[Two or three sentences about you: where you are, what you are studying or aiming for, and what you like to build.]',
     '[One sentence on how you work: e.g. design it in CAD first, build it, document every step.]',

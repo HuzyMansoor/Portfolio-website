@@ -1,0 +1,8 @@
+import type { Project, Update } from '../../types'
+
+/** Public, read-only data source. Only ever returns published content. */
+export interface Source {
+  getProjects(): Promise<Project[]>
+  getProjectBySlug(slug: string): Promise<Project | null>
+  getUpdatesForProject(projectId: string): Promise<Update[]>
+}
