@@ -319,7 +319,19 @@ function ProjectStop({ item, flip, animate }: { item: Latest; flip: boolean; ani
 
 // ---------- the automatic tour ----------
 type TourState = 'waiting' | 'playing' | 'paused' | 'done'
-let tourPlayed = false // once per page load
+// The intro (welcome, typing, reveals and the tour) plays once per visit: the first time
+// the home page is shown in this browser tab. Coming back to it later, by clicking your
+// name, pressing Back or reloading, shows the finished page straight away.
+const PLAYED_KEY = 'home-intro-played'
+let introPlayedHere = false
+function introAlreadyPlayed() {
+  if (introPlayedHere) return true
+  try { return sessionStorage.getItem(PLAYED_KEY) === '1' } catch { return false }
+}
+function markIntroPlayed() {
+  introPlayedHere = true
+  try { sessionStorage.setItem(PLAYED_KEY, '1') } catch { /* storage blocked: once per page load instead */ }
+}
 
 function useTour(root: RefObject<HTMLElement | null>, typed: RefObject<Promise<void> | null>, enabled: boolean) {
   const [state, setState] = useState<TourState>('waiting')
@@ -390,11 +402,10 @@ function useTour(root: RefObject<HTMLElement | null>, typed: RefObject<Promise<v
 
   // Start automatically on the first visit, if the visitor is at the top and hasn't touched anything.
   useEffect(() => {
-    if (!enabled || tourPlayed || window.scrollY > 40 || window.location.hash) {
+    if (!enabled || window.scrollY > 40 || window.location.hash) {
       setState('paused')
       return
     }
-    tourPlayed = true
     const timer = setTimeout(() => { if (!token.current.cancelled) run(false) }, WELCOME.tourStart)
     return () => clearTimeout(timer)
   }, [enabled, run])
@@ -434,7 +445,10 @@ function TourControl({ state, play, pause, visible }: { state: TourState; play: 
 // ---------- the story ----------
 export function HomeStory() {
   const root = useRef<HTMLDivElement>(null)
-  const [animate] = useState(() => !reducedMotion())
+  // motion: the visitor allows animation. intro: this is the first showing in this visit.
+  const [motion] = useState(() => !reducedMotion())
+  const [intro] = useState(() => motion && !introAlreadyPlayed())
+  const animate = motion
   const latest = useAsync(getLatest, [])
   const items = latest.status === 'ready' ? latest.data : []
 
@@ -444,7 +458,8 @@ export function HomeStory() {
   if (!typed.current) typed.current = new Promise((r) => { typedResolve.current = r })
 
   useReveal(root, [items.length])
-  const tour = useTour(root, typed, animate)
+  const tour = useTour(root, typed, intro)
+  useEffect(() => { if (intro) markIntroPlayed() }, [intro])
 
   // Show the tour button only while the story is on screen.
   const [inStory, setInStory] = useState(true)
@@ -459,7 +474,7 @@ export function HomeStory() {
   const firstName = site.name.split(' ')[0]
 
   return (
-    <div ref={root} className={animate ? 'story story-motion' : 'story'}>
+    <div ref={root} className={intro ? 'story story-motion' : 'story'}>
       {/* 1. Welcome: letter by letter, slowly. "Welcome," then "my name is", then the name and an underline. */}
       <Container>
         <section aria-labelledby="hero-name" className="flex min-h-[calc(100svh-7rem)] flex-col justify-center py-16 sm:min-h-[calc(100svh-4.5rem)]">
@@ -491,7 +506,7 @@ export function HomeStory() {
         <section data-stop="typewriter" aria-label="About me" className="flex min-h-[70svh] items-center py-16">
           <Typewriter
             text={site.intro}
-            animate={animate}
+            animate={intro}
             onDone={() => typedResolve.current()}
             className="intro-serif max-w-4xl text-[clamp(1.6rem,3.6vw,2.6rem)] !leading-[1.4] text-fg"
           />
