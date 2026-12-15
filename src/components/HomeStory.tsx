@@ -83,7 +83,7 @@ function useReveal(root: RefObject<HTMLElement | null>, deps: unknown[]) {
 
 // ---------- welcome line ----------
 /** When each part of the welcome line starts (ms after load). The tour waits for all of it. */
-const WELCOME = { welcome: 300, myNameIs: 2000, name: 3300, underline: 4700, cue: 5400, tourStart: 6800 }
+const WELCOME = { welcome: 200, myNameIs: 1300, name: 2200, underline: 3200, cue: 3800, tourStart: 5000 }
 
 /** Splits text into letters that each fade, rise and un-blur in turn. Words never break mid-word. */
 function Letters({ text, start, step }: { text: string; start: number; step: number }) {
@@ -466,13 +466,13 @@ export function HomeStory() {
           <h1 id="hero-name" data-reveal className="story-words name-display text-[clamp(3rem,10vw,7.5rem)] leading-[1.08]">
             <span className="sr-only">Welcome, my name is </span>
             <span aria-hidden>
-              <Letters text="Welcome," start={WELCOME.welcome} step={70} />
+              <Letters text="Welcome," start={WELCOME.welcome} step={50} />
               <br />
-              <Letters text="my name is" start={WELCOME.myNameIs} step={55} />{' '}
+              <Letters text="my name is" start={WELCOME.myNameIs} step={40} />{' '}
             </span>
             <Link to="/about" viewTransition aria-label={firstName} style={{ viewTransitionName: 'site-name' }} className="name-link text-accent">
               <span aria-hidden className="lt-name" style={{ '--sweep': `${WELCOME.underline}ms` } as CSSProperties}>
-                <Letters text={firstName} start={WELCOME.name} step={85} />
+                <Letters text={firstName} start={WELCOME.name} step={60} />
               </span>
             </Link>
           </h1>
