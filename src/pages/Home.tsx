@@ -26,10 +26,10 @@ function Hero() {
           </h1>
           <p className="intro-serif mt-6 max-w-xl text-fg/80">{site.intro}</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <button type="button" onClick={toWork} className="btn-primary">
+            <button type="button" onClick={toWork} className="btn-primary pop">
               See my projects <ArrowDown width={16} height={16} />
             </button>
-            <Link to="/about" className="btn-secondary">About me</Link>
+            <Link to="/about" className="btn-secondary pop">About me</Link>
           </div>
         </div>
 

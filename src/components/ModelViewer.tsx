@@ -229,7 +229,7 @@ export function ModelViewer({
       ? 'rounded-xl border border-line bg-surface'
       : 'rounded-3xl bg-surface'
   const btn =
-    'inline-flex size-9 items-center justify-center rounded-full border border-line bg-bg text-fg shadow-sm transition-colors duration-150 hover:border-line-strong disabled:opacity-40'
+    'inline-flex size-9 items-center justify-center rounded-full border border-line bg-bg text-fg shadow-sm pop hover:border-line-strong disabled:opacity-40'
 
   return (
     <div
@@ -296,7 +296,7 @@ export function ModelViewer({
         {/* Before loading (data saver, or not yet scrolled to): an explicit button. */}
         {phase === 'idle' && (
           <div className="absolute inset-0 flex items-end justify-center p-4">
-            <button type="button" onClick={() => setWanted(true)} className="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-4 py-2 text-sm font-medium shadow-sm hover:border-line-strong">
+            <button type="button" onClick={() => setWanted(true)} className="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-4 py-2 text-sm font-medium shadow-sm pop hover:border-line-strong">
               <CubeIcon /> View in 3D
             </button>
           </div>
@@ -326,7 +326,7 @@ export function ModelViewer({
                   <button
                     type="button"
                     onClick={onAnimButton}
-                    className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full border border-line bg-bg pl-3 pr-4 text-sm font-medium shadow-sm transition-colors duration-150 hover:border-line-strong"
+                    className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full border border-line bg-bg pl-3 pr-4 text-sm font-medium shadow-sm pop hover:border-line-strong"
                   >
                     {playing ? <PauseIcon width={14} height={14} /> : <PlayIcon width={14} height={14} className={atEnd ? 'rotate-180' : ''} />}
                     {animLabel}
