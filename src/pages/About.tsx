@@ -9,7 +9,7 @@ export function About() {
     <>
       <Container className="max-w-3xl py-16 sm:py-24">
         <p className="lead text-muted">About</p>
-        <h1 className="name-display mt-1 text-4xl sm:text-6xl">{site.name}</h1>
+        <h1 style={{ viewTransitionName: 'site-name' }} className="name-display mt-1 text-4xl sm:text-6xl">{site.name}</h1>
         <div className="mt-10 space-y-5 text-lg leading-relaxed">
           {site.bio.map((para) => (
             <p key={para}>{para}</p>

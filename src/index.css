@@ -227,3 +227,16 @@
   .md img { border: 1px solid var(--border); border-radius: 8px; }
   .md td { font-variant-numeric: tabular-nums; }
 }
+
+/* Name -> About page transition: tapping your name on the home page glides it
+   into the About heading while the page lifts away (browsers that support
+   View Transitions; others just navigate). Off under reduced motion. */
+::view-transition-group(site-name) { animation-duration: 650ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(site-name), ::view-transition-new(site-name) { height: 100%; width: auto; object-fit: none; animation-duration: 650ms; }
+::view-transition-old(root) { animation: vt-page-out 380ms cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-page-in 520ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both; }
+@keyframes vt-page-out { to { opacity: 0; transform: translateY(-24px) scale(0.98); filter: blur(6px); } }
+@keyframes vt-page-in { from { opacity: 0; transform: translateY(32px); filter: blur(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

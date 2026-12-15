@@ -21,8 +21,8 @@ function Hero() {
       <Container className="grid items-center gap-10 pb-20 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14 lg:pb-28 lg:pt-20">
         <div>
           <p className="lead text-muted">{site.greeting}</p>
-          <h1 id="hero-name" className="name-display mt-1 text-5xl sm:text-6xl lg:text-7xl">
-            <Link to="/about" className="name-link">{site.name}</Link>
+          <h1 id="hero-name" style={{ viewTransitionName: 'site-name' }} className="name-display mt-1 text-5xl sm:text-6xl lg:text-7xl">
+            <Link to="/about" viewTransition className="name-link">{site.name}</Link>
           </h1>
           <p className="intro-serif mt-6 max-w-xl text-fg/80">{site.intro}</p>
           <div className="mt-9 flex flex-wrap gap-3">
