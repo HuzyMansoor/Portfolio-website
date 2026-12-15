@@ -119,46 +119,47 @@ export function FilterTabs({ className = '' }: { className?: string }) {
                 }}
                 className="inline-flex items-center pr-2 text-muted transition-colors duration-150 hover:text-fg sm:pr-2.5"
               >
-                <ChevronDown width={14} height={14} className={`transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown width={14} height={14} className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
               </button>
 
               <div
                 id={menuId}
-                className="absolute top-full z-50 w-64 max-w-[calc(100vw-2rem)]"
+                className="navdd"
                 style={{
                   [alignRight ? 'right' : 'left']: 0,
-                  paddingTop: 6,
                   opacity: isOpen ? 1 : 0,
                   visibility: isOpen ? 'visible' : 'hidden',
-                  transform: isOpen ? 'none' : 'translateY(-6px) scale(0.98)',
+                  transform: isOpen ? 'none' : 'translateY(-10px) scale(0.97)',
                   transformOrigin: alignRight ? 'top right' : 'top left',
                   transition: rm
                     ? 'none'
                     : isOpen
-                      ? 'opacity 160ms ease-out, transform 240ms cubic-bezier(0.22,1,0.36,1), visibility 0s'
-                      : 'opacity 120ms ease-in, transform 140ms ease-in, visibility 0s linear 140ms',
+                      ? 'opacity 300ms cubic-bezier(0.16,1,0.3,1), transform 480ms cubic-bezier(0.16,1,0.3,1), visibility 0s'
+                      : 'opacity 200ms ease-in, transform 240ms ease-in, visibility 0s linear 240ms',
                 }}
               >
-                <div className="rounded-xl border border-line bg-bg p-1.5 shadow-lg">
+                <div className="navdd-panel">
                   {all ? (
                     list.length ? (
-                      <ul className="space-y-0.5">
+                      <ul className="navdd-list">
                         {list.map((p, j) => (
                           <li
                             key={p.id}
                             style={{
                               opacity: isOpen ? 1 : 0,
-                              transform: isOpen ? 'none' : 'translateY(-4px)',
+                              transform: isOpen ? 'none' : 'translateY(-6px)',
                               transition: rm
                                 ? 'none'
-                                : `opacity 200ms ease-out ${isOpen ? j * 35 + 40 : 0}ms, transform 260ms cubic-bezier(0.22,1,0.36,1) ${isOpen ? j * 35 + 40 : 0}ms`,
+                                : isOpen
+                                  ? `opacity 340ms ease-out ${j * 55 + 110}ms, transform 480ms cubic-bezier(0.16,1,0.3,1) ${j * 55 + 110}ms`
+                                  : 'opacity 150ms ease-in, transform 200ms ease-in',
                             }}
                           >
                             <Link
                               to={`/projects/${p.slug}`}
-                              className="group flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm text-fg transition-colors duration-150 hover:bg-surface"
+                              className="navdd-item"
                             >
-                              <span aria-hidden className="inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-muted">
+                              <span aria-hidden className="navdd-icon">
                                 {p.type === 'physical' ? <WrenchIcon width={15} height={15} /> : <CodeIcon width={15} height={15} />}
                               </span>
                               <span className="flex min-w-0 flex-col">
@@ -167,7 +168,7 @@ export function FilterTabs({ className = '' }: { className?: string }) {
                                   {p.status[0].toUpperCase() + p.status.slice(1) + (p.sample ? ' · Sample' : '')}
                                 </span>
                               </span>
-                              <ArrowRight width={14} height={14} className="ml-auto shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-1" />
+                              <ArrowRight width={14} height={14} className="navdd-arrow" />
                             </Link>
                           </li>
                         ))}
@@ -178,12 +179,12 @@ export function FilterTabs({ className = '' }: { className?: string }) {
                   ) : (
                     <p className="px-2.5 py-2 text-sm text-muted">{state.status === 'error' ? "Couldn't load projects" : 'Loading…'}</p>
                   )}
-                  <div className="border-t border-line" style={{ marginTop: 6, paddingTop: 6 }}>
+                  <div className="navdd-foot">
                     <Link
                       to={o.value === 'all' ? '/' : `/?type=${o.value}`}
                       preventScrollReset={pathname === '/'}
                       onClick={() => setOpen(null)}
-                      className="flex items-center justify-between rounded-lg px-2.5 py-2 text-sm text-muted transition-colors duration-150 hover:bg-surface hover:text-fg"
+                      className="navdd-all"
                     >
                       {o.value === 'all' ? 'See all projects' : `See all ${o.label.toLowerCase()} projects`}
                       <ArrowRight width={14} height={14} />
