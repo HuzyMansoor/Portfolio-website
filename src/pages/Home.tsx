@@ -13,8 +13,25 @@ import { useTitle } from '../lib/useTitle'
 
 const headings = { all: 'Projects', physical: 'Physical projects', digital: 'Digital projects' }
 
+// The project featured beside your name: real projects before the sample,
+// in-progress ones first, then whichever has the most recent build-log entry
+// (or start date). If it's the hero model's project, show the 3D model;
+// otherwise show that project's cover photo.
+async function getFeaturedProject() {
+  const [projects, updates] = await Promise.all([getProjects(), getRecentUpdates(50)])
+  let pool = projects.filter((p) => !p.sample)
+  if (!pool.length) pool = projects
+  const active = pool.filter((p) => p.status === 'in progress')
+  if (active.length) pool = active
+  const lastActivity = (p: (typeof projects)[number]) => updates.find((u) => u.project_slug === p.slug)?.date ?? p.start_date ?? ''
+  return pool.slice().sort((a, b) => lastActivity(b).localeCompare(lastActivity(a)))[0] ?? null
+}
+
 function Hero() {
   const m = site.heroModel
+  const featuredState = useAsync(getFeaturedProject, [])
+  const featured = featuredState.status === 'ready' ? featuredState.data : null
+  const showModel = !featured || featured.slug === m.projectSlug
   const toWork = () => document.getElementById('work')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
   return (
     <section aria-labelledby="hero-name">
@@ -34,21 +51,35 @@ function Hero() {
         </div>
 
         <figure>
-          <ModelViewer
-            src={asset(m.src)}
-            poster={m.poster ? asset(m.poster) : undefined}
-            alt={m.alt}
-            load="idle"
-            variant="stage"
-            stageClassName="aspect-[5/4] sm:aspect-[16/11] lg:aspect-[5/4]"
-          />
+          <h2 className="title-display mb-4 px-1 text-2xl sm:text-3xl">
+            {!featured || featured.status === 'in progress' ? "What I'm building now" : 'My latest build'}
+          </h2>
+          {showModel ? (
+            <ModelViewer
+              src={asset(m.src)}
+              poster={m.poster ? asset(m.poster) : undefined}
+              alt={m.alt}
+              load="idle"
+              variant="stage"
+              stageClassName="aspect-[5/4] sm:aspect-[16/11] lg:aspect-[5/4]"
+            />
+          ) : (
+            <Link to={`/projects/${featured.slug}`} className="block overflow-hidden rounded-3xl bg-surface">
+              <img
+                src={featured.cover_image}
+                alt={featured.cover_alt}
+                decoding="async"
+                className="aspect-[5/4] w-full object-cover sm:aspect-[16/11] lg:aspect-[5/4]"
+              />
+            </Link>
+          )}
           <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-sm text-muted">
             <span>
-              <Link to={`/projects/${m.projectSlug}`} className="font-medium text-fg hover:underline hover:decoration-accent hover:underline-offset-4">{m.label}</Link>
+              <Link to={`/projects/${featured ? featured.slug : m.projectSlug}`} className="font-medium text-fg hover:underline hover:decoration-accent hover:underline-offset-4">{featured ? featured.title : m.label}</Link>
               <span className="mx-2" aria-hidden>·</span>
-              Drag to rotate, pinch to zoom
+              {showModel ? 'Drag to rotate, pinch to zoom' : 'Latest project'}
             </span>
-            {m.placeholder && (
+            {showModel && m.placeholder && (
               <span className="rounded-full border border-dashed border-line-strong px-2.5 py-0.5 text-xs">Placeholder model</span>
             )}
           </figcaption>
