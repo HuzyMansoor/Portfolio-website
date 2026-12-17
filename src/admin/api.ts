@@ -5,6 +5,7 @@ import { invalidateProjects } from '../lib/data'
 import { supabaseConfig } from '../lib/config'
 import { MEDIA_BUCKET, supabase } from '../lib/supabase'
 import type { Project, Update } from '../types'
+import type { LetterKind } from '../lib/messages'
 
 export function db() {
   if (!supabase) throw new Error('Supabase is not configured.')
@@ -178,7 +179,7 @@ export function slugify(s: string): string {
 // ---------- letters (Reach out page) ----------
 export type Letter = {
   id: string; created_at: string; name: string; email: string | null
-  kind: 'idea' | 'request' | 'feedback' | 'hello'; body: string; read: boolean
+  kind: LetterKind; body: string; read: boolean
 }
 
 export async function listLetters(): Promise<Letter[]> {

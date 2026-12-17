@@ -16,7 +16,7 @@ create table public.messages (
   created_at  timestamptz not null default now(),
   name        text not null check (char_length(name) between 1 and 100),
   email       text check (email is null or (char_length(email) <= 200 and email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$')),
-  kind        text not null check (kind in ('idea', 'request', 'feedback', 'hello')),
+  kind        text not null check (kind in ('idea', 'request', 'feedback', 'hello', 'other')),
   body        text not null check (char_length(body) between 10 and 5000),
   read        boolean not null default false
 );
@@ -81,7 +81,7 @@ begin
   if v_email is not null and (char_length(v_email) > 200 or v_email !~* '^[^@\s]+@[^@\s]+\.[^@\s]+$') then
     raise exception 'That email address doesn''t look right.' using errcode = 'P0001';
   end if;
-  if p_kind not in ('idea', 'request', 'feedback', 'hello') then
+  if p_kind not in ('idea', 'request', 'feedback', 'hello', 'other') then
     raise exception 'Please pick what your letter is about.' using errcode = 'P0001';
   end if;
   if char_length(v_body) < 10 or char_length(v_body) > 5000 then

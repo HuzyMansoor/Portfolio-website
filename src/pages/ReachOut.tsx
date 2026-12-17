@@ -88,17 +88,17 @@ export function ReachOut() {
       </p>
 
       <form onSubmit={submit} noValidate className="letter mt-12">
-        <fieldset>
-          <legend className="text-sm font-medium text-muted">I'm writing about</legend>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {LETTER_KINDS.map((k) => (
-              <label key={k.value} className={`letter-chip ${kind === k.value ? 'is-on' : ''}`}>
-                <input type="radio" name="kind" value={k.value} checked={kind === k.value} onChange={() => setKind(k.value)} className="sr-only" />
-                {k.label}
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        <div>
+          <label htmlFor="letter-kind" className="text-sm font-medium text-muted">I'm writing about</label>
+          <select
+            id="letter-kind"
+            value={kind}
+            onChange={(e) => setKind(e.target.value as LetterKind)}
+            className="mt-3 block w-full max-w-sm rounded-xl border border-line-strong bg-bg px-4 py-2.5 text-fg hover:border-fg"
+          >
+            {LETTER_KINDS.map((k) => <option key={k.value} value={k.value}>{k.label}</option>)}
+          </select>
+        </div>
 
         <div className="letter-paper mt-8">
           <p className="letter-salutation">Dear {firstName},</p>

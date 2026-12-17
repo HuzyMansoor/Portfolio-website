@@ -434,9 +434,14 @@ function TourControl({ state, play, pause, visible }: { state: TourState; play: 
   const Icon = playing ? PauseIcon : state === 'done' ? ResetIcon : PlayIcon
   return (
     <div data-tour-control className={`tour-control${visible ? ' is-visible' : ''}`}>
-      <button type="button" onClick={playing ? pause : play} className="pop inline-flex h-10 items-center gap-2 rounded-full border border-line-strong bg-bg px-4 text-sm font-medium shadow-sm">
+      <button
+        type="button"
+        onClick={playing ? pause : play}
+        aria-label={label}
+        title={label}
+        className="pop inline-flex size-9 items-center justify-center rounded-full border border-line-strong bg-bg text-muted shadow-sm hover:text-fg"
+      >
         <Icon width={14} height={14} />
-        {label}
       </button>
     </div>
   )

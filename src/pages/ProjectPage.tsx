@@ -3,7 +3,7 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import { SampleBadge, StatusBadge, TypeBadge } from '../components/Badges'
 import { Chips } from '../components/Chips'
 import { Container } from '../components/Container'
-import { ArrowLeft } from '../components/Icons'
+import { ArrowDown, ArrowLeft } from '../components/Icons'
 import { LinkButtons } from '../components/LinkButtons'
 import { SpecsTable } from '../components/SpecsTable'
 import { Timeline } from '../components/Timeline'
@@ -79,7 +79,16 @@ export function ProjectPage() {
             <StatusBadge status={p.status} />
             {p.sample && <SampleBadge />}
           </div>
-          <h1 className="title-display mt-6 text-4xl sm:text-6xl">{p.title}</h1>
+          <div className="mt-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+            <h1 className="title-display text-4xl sm:text-6xl">{p.title}</h1>
+            <button
+              type="button"
+              onClick={() => document.getElementById('log-heading')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="btn-secondary pop shrink-0"
+            >
+              Go to log <ArrowDown width={16} height={16} />
+            </button>
+          </div>
           <p className="lead mt-5 text-muted">{p.tagline}</p>
         </header>
 
@@ -144,7 +153,7 @@ export function ProjectPage() {
 
         <section aria-labelledby="log-heading" className="mt-28 border-t border-line pt-16">
           <div className="mb-14 max-w-3xl">
-            <h2 id="log-heading" className="title-display text-3xl sm:text-4xl">Build log</h2>
+            <h2 id="log-heading" className="title-display scroll-mt-24 text-3xl sm:text-4xl">Build log</h2>
             <p className="mt-3 text-muted">
               {updates.length} dated {updates.length === 1 ? 'entry' : 'entries'}, newest first.
             </p>

@@ -7,16 +7,18 @@ export const projects: Project[] = [
   {
     id: 'p-go-kart',
     slug: 'go-kart',
-    title: 'Go-Kart Build',
+    title: 'Wash Kart Build',
     type: 'physical',
     status: 'in progress',
-    tagline: 'A go-kart designed in SolidWorks and built from the ground up with a team of friends.',
+    tagline:
+      'Four friends who wanted to build something real. We brainstormed this go-kart together, ' +
+      'designed it in SolidWorks and built it from the ground up.',
     summary:
       'A team build of a go-kart: designed in CAD, then fabricated, welded and wired by hand. ' +
       '[Add 2–3 sentences: why you started it, what the goal is (e.g. top speed, a race, a budget target), and where it stands now.]',
     cover_image: '/media/go-kart/cover.svg',
     cover_alt: 'Placeholder line drawing of a go-kart in side profile',
-    start_date: '2026-01-10', // [placeholder: real start date]
+    start_date: '2025-12-15',
     tags: ['CAD', 'SolidWorks', 'Fabrication', 'Welding', 'Electrical'],
     my_role: 'Generalist on a small team. Mainly CAD and assembly, plus fabrication, welding, electrical and engine work.',
     my_contributions: [

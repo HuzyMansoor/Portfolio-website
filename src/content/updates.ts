@@ -7,7 +7,7 @@
 import type { Update } from '../types'
 
 export const updates: Update[] = [
-  // ---------------- Go-Kart Build ----------------
+  // ---------------- Wash Kart Build ----------------
   {
     id: 'u-kart-1',
     project_id: 'p-go-kart',

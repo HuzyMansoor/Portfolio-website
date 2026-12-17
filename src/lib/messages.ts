@@ -4,13 +4,14 @@
 import { PostgrestClient } from '@supabase/postgrest-js'
 import { supabaseConfig } from './config'
 
-export type LetterKind = 'idea' | 'request' | 'feedback' | 'hello'
+export type LetterKind = 'idea' | 'request' | 'feedback' | 'hello' | 'other'
 
 export const LETTER_KINDS: { value: LetterKind; label: string; prompt: string }[] = [
   { value: 'idea', label: 'An idea for your next project', prompt: 'I think you should build…' },
   { value: 'request', label: 'Something I need built', prompt: 'I need something that…' },
   { value: 'feedback', label: 'Thoughts on your work', prompt: 'I was looking at your…' },
   { value: 'hello', label: 'Just saying hi', prompt: 'I came across your site and…' },
+  { value: 'other', label: 'Other', prompt: 'I wanted to tell you…' },
 ]
 
 export interface LetterInput {
