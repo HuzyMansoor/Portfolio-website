@@ -122,7 +122,7 @@ export function ProjectForm() {
     <form onSubmit={submit} noValidate>
       <PageHeader title={isNew ? 'New project' : form.title || 'Untitled'}>
         {!isNew && form.published && (
-          <a href={`/projects/${form.slug}`} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center rounded-md border border-line px-4 text-sm hover:bg-surface">View live ↗</a>
+          <a href={`/projects/${form.slug}`} target="_blank" rel="noopener" className="pop inline-flex min-h-11 items-center rounded-full border border-line-strong px-5 text-sm hover:bg-surface">View live ↗</a>
         )}
       </PageHeader>
 
@@ -161,7 +161,7 @@ export function ProjectForm() {
         </div>
 
         <aside className="space-y-6">
-          <div className="space-y-4 rounded-md border border-line p-4">
+          <div className="space-y-4 rounded-2xl border border-line p-4">
             <Toggle label="Published" hint={form.published ? 'Visible on the site.' : 'Draft: only you can see it.'} checked={form.published} onChange={(v) => set('published', v)} />
             <Toggle label="Sample content" hint="Shows a Sample label." checked={form.sample} onChange={(v) => set('sample', v)} />
           </div>
@@ -170,15 +170,15 @@ export function ProjectForm() {
             set('cover_image', url)
           }} />
           <div>
-            <label htmlFor="cover-alt" className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-muted">Cover alt text</label>
+            <label htmlFor="cover-alt" className="mb-1.5 block text-sm font-medium text-muted">Cover alt text</label>
             <input id="cover-alt" className={inputClass} placeholder="What the image shows" value={form.cover_alt} onChange={(e) => set('cover_alt', e.target.value)} />
           </div>
 
           {!isNew && (
             <div>
               <div className="mb-2 flex items-baseline justify-between">
-                <h2 className="font-mono text-xs uppercase tracking-wider text-muted">Build log ({updates.length})</h2>
-                <Link to={`/admin/updates/new?project=${form.id}`} className="font-mono text-xs uppercase tracking-wider text-fg underline decoration-accent underline-offset-4">+ New update</Link>
+                <h2 className="text-sm font-medium text-muted">Build log ({updates.length})</h2>
+                <Link to={`/admin/updates/new?project=${form.id}`} className="text-sm font-medium text-fg underline decoration-accent underline-offset-4">+ New update</Link>
               </div>
               <ul className="divide-y divide-line border-y border-line">
                 {updates.map((u) => (
@@ -200,7 +200,7 @@ export function ProjectForm() {
 
       <ActionBar>
         {error && <p role="alert" className="mr-auto text-sm text-[#C42B1C] dark:text-[#FF8A7A]">{error}</p>}
-        {saved && !dirty && !error && <p role="status" className="mr-auto font-mono text-xs uppercase tracking-wider text-muted">Saved</p>}
+        {saved && !dirty && !error && <p role="status" className="mr-auto text-sm font-medium text-muted">Saved</p>}
         <Link to="/admin" className="inline-flex min-h-11 items-center px-3 text-sm text-muted hover:text-fg">Back</Link>
         <Button type="submit" variant="primary" disabled={saving || (!dirty && !isNew)}>{saving ? 'Saving…' : isNew ? 'Create project' : 'Save'}</Button>
       </ActionBar>

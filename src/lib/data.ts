@@ -1,7 +1,7 @@
 // ALL public data access goes through this module. Components never talk to Supabase
 // or src/content directly. The admin portal has its own module (src/admin/api.ts).
 
-import type { Project, RecentUpdate, Update } from '../types'
+import type { LogEntry, Project, RecentUpdate, Update } from '../types'
 import { localSource } from './sources/local'
 import { supabaseSource } from './sources/supabase'
 import { supabaseConfig } from './config'
@@ -38,7 +38,19 @@ export function getRecentUpdates(limit = 4): Promise<RecentUpdate[]> {
   return source.getRecentUpdates(limit)
 }
 
-/** Call after the admin portal changes projects, so public pages refetch. */
+let logCache: Promise<LogEntry[]> | null = null
+
+/** Dates and titles of every published build-log entry, newest first. Fetched once per page load. */
+export function getLogEntries(): Promise<LogEntry[]> {
+  logCache ??= source.getLogEntries().catch((e) => {
+    logCache = null
+    throw e
+  })
+  return logCache
+}
+
+/** Call after the admin portal changes projects or updates, so public pages refetch. */
 export function invalidateProjects() {
   projectsCache = null
+  logCache = null
 }

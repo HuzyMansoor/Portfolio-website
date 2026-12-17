@@ -89,12 +89,14 @@ export async function getUpdate(id: string): Promise<Update | null> {
 export async function saveUpdate(u: UpdateInput): Promise<Update> {
   const { data, error } = await db().from('updates').upsert(clean(u)).select(UPDATE_COLUMNS).single()
   if (error) throw friendly(error)
+  invalidateProjects()
   return toUpdate(data)
 }
 
 export async function deleteUpdate(u: Update) {
   const { error } = await db().from('updates').delete().eq('id', u.id)
   if (error) throw error
+  invalidateProjects()
   await removeFiles(u.media.flatMap((m) => [m.url, m.poster_url ?? '']))
 }
 

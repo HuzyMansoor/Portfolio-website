@@ -27,6 +27,8 @@ const checks = [
   ['accent', 'bg', 3, 'accent: focus ring, underline, dots (non-text, 3:1)'],
   ['accent', 'surface', 3, 'accent on surface (non-text, 3:1)'],
   ['accent-ink', 'accent', 4.5, 'text on accent fill'],
+  ['accent-text', 'bg', 4.5, 'small accent text (eyebrows, links)'],
+  ['accent-text', 'surface', 4.5, 'small accent text on surface'],
   ['border-strong', 'bg', 1.5, 'strong border (decorative, sanity check only)'],
 ]
 

@@ -2,12 +2,12 @@
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
 
 export const inputClass =
-  'block w-full rounded-md border border-line-strong bg-bg px-3 py-2.5 text-base text-fg placeholder:text-muted/70 transition-colors duration-150 focus:border-accent focus:outline-none focus-visible:outline-none sm:text-[15px]'
+  'block w-full rounded-xl border border-line-strong bg-bg px-3.5 py-2.5 text-base text-fg placeholder:text-muted/70 transition-[border-color,box-shadow] duration-150 hover:border-muted focus:border-accent focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--accent)_18%,transparent)] focus:outline-none focus-visible:outline-none sm:text-[15px]'
 
 export function Field({ label, hint, children, htmlFor }: { label: string; hint?: ReactNode; children: ReactNode; htmlFor?: string }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-muted">
+      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-muted">
         {label}
       </label>
       {children}
@@ -69,8 +69,8 @@ export function Toggle({ label, checked, onChange, hint }: { label: string; chec
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger'
 const variants: Record<Variant, string> = {
-  primary: 'bg-fg text-bg border-fg hover:opacity-90',
-  secondary: 'bg-bg text-fg border-line-strong hover:bg-surface',
+  primary: 'bg-accent text-accent-ink border-accent hover:brightness-110',
+  secondary: 'bg-bg text-fg border-line-strong hover:bg-surface hover:border-fg',
   ghost: 'bg-transparent text-fg border-transparent hover:bg-surface',
   danger: 'bg-bg text-[#C42B1C] dark:text-[#FF8A7A] border-line-strong hover:border-[#C42B1C]',
 }
@@ -78,7 +78,7 @@ export function Button({ variant = 'secondary', className = '', ...props }: { va
   return (
     <button
       type="button"
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-4 text-sm font-medium transition-[background-color,opacity,border-color] duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${className}`}
+      className={`pop inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-5 text-sm font-medium transition-[background-color,opacity,border-color] duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${className}`}
       {...props}
     />
   )
@@ -90,7 +90,7 @@ export function IconButton({ label, children, ...props }: { label: string; child
       type="button"
       aria-label={label}
       title={label}
-      className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-line text-fg transition-colors duration-150 hover:bg-surface disabled:opacity-30"
+      className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line text-fg transition-colors duration-150 hover:bg-surface disabled:opacity-30"
       {...props}
     >
       {children}
@@ -100,7 +100,7 @@ export function IconButton({ label, children, ...props }: { label: string; child
 
 export function Badge({ live }: { live: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider ${live ? 'text-fg' : 'text-muted'}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ${live ? 'bg-accent/10 text-accent-text' : 'bg-surface text-muted'}`}>
       <span aria-hidden className={`size-1.5 rounded-full ${live ? 'bg-accent' : 'border border-muted'}`} />
       {live ? 'Live' : 'Draft'}
     </span>
@@ -113,7 +113,7 @@ export function Notice({ tone = 'info', children }: { tone?: 'info' | 'warn' | '
     warn: 'border-accent bg-surface',
     error: 'border-[#C42B1C] bg-surface',
   }
-  return <div role={tone === 'error' ? 'alert' : 'status'} className={`rounded-md border-l-2 border ${tones[tone]} px-4 py-3 text-sm leading-relaxed`}>{children}</div>
+  return <div role={tone === 'error' ? 'alert' : 'status'} className={`rounded-xl border-l-2 border ${tones[tone]} px-4 py-3 text-sm leading-relaxed`}>{children}</div>
 }
 
 /** Bottom action bar that stays reachable with the phone keyboard and long forms. */
@@ -140,7 +140,7 @@ export function Confirm({ open, title, body, confirmLabel, onConfirm, onCancel }
     <dialog
       ref={ref}
       onCancel={(e) => { e.preventDefault(); onCancel() }}
-      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-lg border border-line-strong bg-bg p-6 text-fg backdrop:bg-black/60"
+      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-line-strong bg-bg p-6 text-fg backdrop:bg-black/60"
     >
       <h2 className="text-lg font-semibold">{title}</h2>
       <div className="mt-2 text-sm leading-relaxed text-muted">{body}</div>
@@ -153,13 +153,13 @@ export function Confirm({ open, title, body, confirmLabel, onConfirm, onCancel }
 }
 
 export function Spinner({ label = 'Loading' }: { label?: string }) {
-  return <p className="py-16 text-center font-mono text-xs uppercase tracking-wider text-muted">{label}…</p>
+  return <p className="py-16 text-center text-sm text-muted">{label}…</p>
 }
 
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 pb-6 pt-8">
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
+      <h1 className="title-display text-3xl sm:text-4xl">{title}</h1>
       <div className="flex flex-wrap gap-2">{children}</div>
     </div>
   )

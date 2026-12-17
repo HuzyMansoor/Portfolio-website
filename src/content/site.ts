@@ -19,15 +19,22 @@ export const site = {
     projectSlug: 'go-kart',
     placeholder: true,
   },
+  /**
+   * Your photo on the About page: put a JPG/WebP in public/media/ and set e.g.
+   * portrait: '/media/me.webp'. Until then the page shows your initials instead.
+   */
+  portrait: '' as string,
+  portraitAlt: 'Huzayfah Mansoor',
   bio: [
     '[Two or three sentences about you: where you are, what you are studying or aiming for, and what you like to build.]',
     '[One sentence on how you work: e.g. design it in CAD first, build it, document every step.]',
   ],
+  // icon: 'cad' | 'fabrication' | 'electrical' | 'software'
   skills: [
-    { group: 'CAD & design', items: ['SolidWorks', '[Add more]'] },
-    { group: 'Fabrication', items: ['Welding', 'Assembly', 'Vertical mill & lathe (3 yrs)', 'Soldering'] },
-    { group: 'Electrical & mechanical', items: ['Wiring', 'Small engines', '[Add more]'] },
-    { group: 'Software', items: ['Java', 'Arduino'] },
+    { group: 'CAD & design', icon: 'cad', items: ['SolidWorks', '[Add more]'] },
+    { group: 'Fabrication', icon: 'fabrication', items: ['Welding', 'Assembly', 'Vertical mill & lathe (3 yrs)', 'Soldering'] },
+    { group: 'Electrical & mechanical', icon: 'electrical', items: ['Wiring', 'Small engines', '[Add more]'] },
+    { group: 'Software', icon: 'software', items: ['Java', 'Arduino'] },
   ],
   contact: [
     { label: 'Email', value: 'huzayfahmansoor@gmail.com', href: 'mailto:huzayfahmansoor@gmail.com' },

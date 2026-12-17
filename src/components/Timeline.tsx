@@ -11,6 +11,7 @@ export function Timeline({ updates }: { updates: Update[] }) {
     <ol className="relative">
       {updates.map((u, i) => {
         const anchor = `update-${u.id}`
+        const no = String(updates.length - i).padStart(2, '0')
         return (
           <li key={u.id} id={anchor} className="group relative scroll-mt-28 pb-20 pl-8 last:pb-0 sm:pl-12">
             {/* rail */}
@@ -22,13 +23,14 @@ export function Timeline({ updates }: { updates: Update[] }) {
             />
             <article aria-labelledby={`${anchor}-title`}>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="entry-no" aria-hidden>{no}</span>
                 <a href={`#${anchor}`} className="data text-muted hover:text-fg">
                   <time dateTime={u.date}>{formatDate(u.date)}</time>
                   <span className="sr-only"> (link to this update)</span>
                 </a>
-                {i === 0 && <span className="rounded-full bg-surface px-2 py-0.5 text-xs font-medium text-fg">Latest</span>}
+                {i === 0 && <span className="rounded-full bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent-text">Latest</span>}
               </div>
-              <h3 id={`${anchor}-title`} className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
+              <h3 id={`${anchor}-title`} className="title-display mt-3 text-2xl sm:text-[1.85rem]">
                 {u.title}
               </h3>
               <div className="mt-4 max-w-prose">

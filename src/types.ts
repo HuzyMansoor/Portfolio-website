@@ -76,3 +76,11 @@ export interface RecentUpdate {
   project_slug: string
   project_title: string
 }
+
+/** One line per published build-log entry (no body or media): powers progress timelines and stats. */
+export interface LogEntry {
+  id: string
+  project_id: string
+  date: ISODate
+  title: string
+}

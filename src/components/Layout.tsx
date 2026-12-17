@@ -1,6 +1,20 @@
+import { lazy, Suspense } from 'react'
 import { Outlet, ScrollRestoration } from 'react-router-dom'
+import { supabaseConfig } from '../lib/config'
 import { Footer } from './Footer'
 import { Header } from './Header'
+
+// Owner shortcuts: only fetched when Supabase is set up AND this browser holds a saved
+// sign-in. Everyone else never downloads it.
+const OwnerBar = lazy(() => import('../admin/OwnerBar').then((m) => ({ default: m.OwnerBar })))
+function hasSavedSignIn() {
+  if (!supabaseConfig) return false
+  try {
+    return Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k))
+  } catch {
+    return false
+  }
+}
 
 export function Layout() {
   return (
@@ -16,6 +30,11 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      {hasSavedSignIn() && (
+        <Suspense fallback={null}>
+          <OwnerBar />
+        </Suspense>
+      )}
       <ScrollRestoration />
     </div>
   )

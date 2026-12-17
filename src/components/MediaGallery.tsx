@@ -21,7 +21,7 @@ function ImageTile({ item, cropped, onOpen }: { item: MediaItem; cropped: boolea
           alt={item.alt ?? ''}
           loading="lazy"
           decoding="async"
-          className={`w-full transition-opacity duration-150 group-hover:opacity-90 ${cropped ? 'aspect-[4/3] object-cover' : 'h-auto max-h-[75vh] object-contain'}`}
+          className={`w-full transition-opacity duration-150 group-hover:opacity-90 ${cropped ? 'aspect-[4/3] object-cover' : 'mx-auto h-auto max-h-[68vh] object-contain'}`}
         />
         <span aria-hidden className="absolute right-2 top-2 inline-flex size-7 items-center justify-center rounded-full bg-black/55 text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
           <ExpandIcon width={14} height={14} />

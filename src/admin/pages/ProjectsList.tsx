@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { TypeBadge } from '../../components/Badges'
 import type { Project } from '../../types'
-import { listProjects, reorderProjects } from '../api'
+import { formatDate } from '../../lib/format'
+import { listProjects, listUpdates, reorderProjects } from '../api'
 import { useLoad } from '../useLoad'
 import { Badge, IconButton, Notice, PageHeader, Spinner } from '../ui'
 
@@ -11,6 +12,9 @@ const Down = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" s
 
 export function ProjectsList() {
   const { data, setData, error, loading, reload } = useLoad(listProjects, [])
+  const recent = useLoad(() => listUpdates(), [])
+  const lastUpdate = recent.data?.[0]
+  const drafts = recent.data?.filter((u) => !u.published).length ?? 0
   const [saving, setSaving] = useState(false)
   const [moveError, setMoveError] = useState<string | null>(null)
 
@@ -35,13 +39,26 @@ export function ProjectsList() {
   return (
     <>
       <PageHeader title="Projects">
-        <Link to="/admin/updates/new" className="inline-flex min-h-11 items-center rounded-md border border-fg bg-fg px-4 text-sm font-medium text-bg hover:opacity-90">
-          New update
-        </Link>
-        <Link to="/admin/projects/new" className="inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 text-sm font-medium hover:bg-surface">
+        <Link to="/admin/projects/new" className="pop inline-flex min-h-11 items-center rounded-full border border-line-strong px-5 text-sm font-medium hover:bg-surface">
           New project
         </Link>
       </PageHeader>
+      {/* Quick post: the thing you'll do most, one tap away. */}
+      <div className="mb-10 flex flex-wrap items-center justify-between gap-5 rounded-[1.25rem] border border-line bg-[radial-gradient(90%_140%_at_0%_100%,color-mix(in_oklab,var(--accent)_10%,var(--bg)),var(--bg)_65%)] p-5 sm:p-7">
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-muted">Quick post</p>
+          <p className="title-display mt-1 text-2xl sm:text-3xl">What did you work on today?</p>
+          <p className="mt-2 text-sm text-muted">
+            {lastUpdate
+              ? <>Last update: {lastUpdate.title} ({lastUpdate.project_title ?? 'project'}), {formatDate(lastUpdate.date)}{!lastUpdate.published && ', draft'}</>
+              : recent.loading ? '…' : 'No updates yet.'}
+            {drafts > 0 && <> · <Link to="/admin/updates" className="underline decoration-accent underline-offset-4">{drafts} {drafts === 1 ? 'draft' : 'drafts'}</Link></>}
+          </p>
+        </div>
+        <Link to="/admin/updates/new" className="pop inline-flex min-h-12 items-center gap-2 rounded-full border border-accent bg-accent px-6 text-[15px] font-medium text-accent-ink hover:brightness-110">
+          <span aria-hidden className="text-lg leading-none">+</span> New update
+        </Link>
+      </div>
       {error && <Notice tone="error">{error}</Notice>}
       {moveError && <Notice tone="error">Couldn't save the new order: {moveError}</Notice>}
       {loading && !data && <Spinner />}
@@ -54,7 +71,7 @@ export function ProjectsList() {
                 <IconButton label={`Move ${p.title} up`} disabled={i === 0 || saving} onClick={() => move(i, -1)}><Up /></IconButton>
                 <IconButton label={`Move ${p.title} down`} disabled={i === data.length - 1 || saving} onClick={() => move(i, 1)}><Down /></IconButton>
               </div>
-              <div className="hidden size-20 shrink-0 overflow-hidden rounded-md border border-line bg-surface sm:block">
+              <div className="hidden size-20 shrink-0 overflow-hidden rounded-xl border border-line bg-surface sm:block">
                 {p.cover_image && <img src={p.cover_image} alt="" className="size-full object-cover" />}
               </div>
               <Link to={`/admin/projects/${p.id}`} className="group min-w-0 flex-1 py-1">
@@ -62,11 +79,11 @@ export function ProjectsList() {
                 <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
                   <TypeBadge type={p.type} />
                   <Badge live={p.published} />
-                  {p.sample && <span className="font-mono text-[11px] uppercase tracking-wider text-muted">Sample</span>}
+                  {p.sample && <span className="text-xs font-medium text-muted">Sample</span>}
                   <span className="font-mono text-[11px] text-muted">/{p.slug}</span>
                 </span>
               </Link>
-              <Link to={`/admin/updates/new?project=${p.id}`} className="hidden min-h-11 items-center rounded-md border border-line px-3 text-sm hover:bg-surface sm:inline-flex">
+              <Link to={`/admin/updates/new?project=${p.id}`} className="hidden min-h-11 items-center rounded-full border border-line px-4 text-sm hover:bg-surface sm:inline-flex">
                 + Update
               </Link>
             </li>

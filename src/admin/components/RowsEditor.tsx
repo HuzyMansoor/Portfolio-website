@@ -17,7 +17,7 @@ export function RowsEditor({ label, rows, onChange, placeholders, types = ['text
   const move = (i: number) => { const n = [...rows]; [n[i - 1], n[i]] = [n[i], n[i - 1]]; onChange(n) }
   return (
     <fieldset>
-      <legend className="mb-1.5 font-mono text-xs uppercase tracking-wider text-muted">{label}</legend>
+      <legend className="mb-1.5 text-sm font-medium text-muted">{label}</legend>
       <ul className="space-y-2">
         {rows.map((r, i) => (
           <li key={i} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_auto]">
@@ -30,7 +30,7 @@ export function RowsEditor({ label, rows, onChange, placeholders, types = ['text
           </li>
         ))}
       </ul>
-      <button type="button" onClick={() => onChange([...rows, { a: '', b: '' }])} className="mt-2 min-h-11 font-mono text-xs uppercase tracking-wider text-muted hover:text-fg">
+      <button type="button" onClick={() => onChange([...rows, { a: '', b: '' }])} className="mt-2 min-h-11 text-sm font-medium text-muted hover:text-fg">
         + {addLabel}
       </button>
     </fieldset>

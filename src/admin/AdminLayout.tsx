@@ -7,7 +7,7 @@ import { useAuth } from './auth'
 import { LETTERS_CHANGED } from './pages/Inbox'
 
 const nav = ({ isActive }: { isActive: boolean }) =>
-  `relative inline-flex h-full items-center font-mono text-xs uppercase tracking-wider transition-colors duration-150 hover:text-fg ${
+  `relative inline-flex h-full items-center text-sm font-medium transition-colors duration-150 hover:text-fg ${
     isActive ? 'text-fg after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-accent' : 'text-muted'
   }`
 
@@ -18,7 +18,7 @@ export function AdminLayout() {
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-40 border-b border-line bg-bg">
         <Container className="flex h-14 items-stretch gap-5 sm:gap-8">
-          <Link to="/admin" className="flex items-center gap-2 font-semibold tracking-tight">
+          <Link to="/admin" className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight">
             <span aria-hidden className="size-2 rounded-full bg-accent" />
             Admin
           </Link>
@@ -35,7 +35,7 @@ export function AdminLayout() {
             </NavLink>
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <a href="/" target="_blank" rel="noopener" className="hidden font-mono text-xs uppercase tracking-wider text-muted hover:text-fg sm:inline">View site ↗</a>
+            <a href="/" className="hidden text-sm font-medium text-muted hover:text-fg sm:inline">View site</a>
             <ThemeToggle />
           </div>
         </Container>
@@ -46,9 +46,9 @@ export function AdminLayout() {
         </Container>
       </main>
       <footer className="border-t border-line">
-        <Container className="flex flex-wrap items-center justify-between gap-2 py-4 font-mono text-xs text-muted">
-          <span className="truncate">{session?.user.email}</span>
-          <button type="button" onClick={signOut} className="min-h-11 uppercase tracking-wider hover:text-fg">Sign out</button>
+        <Container className="flex flex-wrap items-center justify-between gap-2 py-4 text-sm text-muted">
+          <span className="truncate">Signed in as {session?.user.email}</span>
+          <button type="button" onClick={signOut} className="min-h-11 font-medium hover:text-fg">Sign out</button>
         </Container>
       </footer>
     </div>

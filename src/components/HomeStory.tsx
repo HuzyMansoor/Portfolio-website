@@ -17,10 +17,11 @@ import { asset } from '../lib/asset'
 import { getProjects, getRecentUpdates, getUpdatesForProject } from '../lib/data'
 import { formatDate } from '../lib/format'
 import { useAsync } from '../lib/useAsync'
-import type { Project } from '../types'
+import type { Project, RecentUpdate } from '../types'
 import { StatusBadge, TypeBadge } from './Badges'
 import { Container } from './Container'
 import { ArrowDown, ArrowRight, PauseIcon, PlayIcon, ResetIcon } from './Icons'
+import { KartSketch } from './KartSketch'
 import { ModelViewer } from './ModelViewer'
 
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -448,6 +449,27 @@ function TourControl({ state, play, pause, visible }: { state: TourState; play: 
 }
 
 // ---------- the story ----------
+// ---------- "now building" line: the newest build-log entry ----------
+function NowLine({ entry, className = '' }: { entry: RecentUpdate; className?: string }) {
+  return (
+    <Link to={`/projects/${entry.project_slug}#update-${entry.id}`} className={`now-line group ${className}`}>
+      <span className="now-dot" aria-hidden />
+      <span className="min-w-0">
+        <span className="block text-sm font-medium text-fg">
+          Now building: {entry.project_title}
+        </span>
+        <span className="block text-sm text-muted">
+          Latest entry: <span className="group-hover:text-fg">{entry.title}</span>,{' '}
+          <span className="whitespace-nowrap">
+            <time dateTime={entry.date}>{formatDate(entry.date)}</time>
+            <ArrowRight width={13} height={13} className="ml-1 inline align-[-2px] transition-transform duration-200 group-hover:translate-x-0.5" />
+          </span>
+        </span>
+      </span>
+    </Link>
+  )
+}
+
 export function HomeStory() {
   const root = useRef<HTMLDivElement>(null)
   // motion: the visitor allows animation. intro: this is the first showing in this visit.
@@ -456,6 +478,8 @@ export function HomeStory() {
   const animate = motion
   const latest = useAsync(getLatest, [])
   const items = latest.status === 'ready' ? latest.data : []
+  const newest = useAsync(() => getRecentUpdates(1), [])
+  const nowEntry = newest.status === 'ready' ? newest.data[0] : undefined
 
   // Resolves when the typewriter has finished, so the tour waits for it.
   const typedResolve = useRef<() => void>(() => {})
@@ -482,8 +506,8 @@ export function HomeStory() {
     <div ref={root} className={intro ? 'story story-motion' : 'story'}>
       {/* 1. Welcome: letter by letter, slowly. "Welcome," then "my name is", then the name and an underline. */}
       <Container>
-        <section aria-labelledby="hero-name" className="flex min-h-[calc(100svh-7rem)] flex-col justify-center py-16 sm:min-h-[calc(100svh-4.5rem)]">
-          <h1 id="hero-name" data-reveal className="story-words name-display text-[clamp(3rem,10vw,7.5rem)] leading-[1.08]">
+        <section aria-labelledby="hero-name" className="relative flex min-h-[calc(100svh-7rem)] flex-col justify-center py-16 sm:min-h-[calc(100svh-4.5rem)]">
+          <h1 id="hero-name" data-reveal className="story-words name-display relative z-[1] text-[clamp(3rem,10vw,7.5rem)] leading-[1.08]">
             <span className="sr-only">Welcome, my name is </span>
             <span aria-hidden>
               <Letters text="Welcome," start={WELCOME.welcome} step={50} />
@@ -496,7 +520,12 @@ export function HomeStory() {
               </span>
             </Link>
           </h1>
-          <div data-reveal className="reveal-up mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted" style={delay(WELCOME.cue)}>
+          {nowEntry && (
+            <div data-reveal className="reveal-up mt-10 lg:hidden" style={delay(WELCOME.cue)}>
+              <NowLine entry={nowEntry} />
+            </div>
+          )}
+          <div data-reveal className="reveal-up mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted lg:mt-14" style={delay(WELCOME.cue)}>
             <span className="inline-flex items-center gap-3">
               <span aria-hidden className="scroll-cue" />
               Scroll to explore
@@ -504,6 +533,16 @@ export function HomeStory() {
             <button type="button" onClick={scrollToWork} className="underline decoration-line-strong underline-offset-4 hover:text-fg hover:decoration-accent">
               Skip to projects
             </button>
+          </div>
+
+          {/* The kart, drawn in line while the welcome plays (desktop only). */}
+          <div className="welcome-art pointer-events-none absolute bottom-[9%] right-0 hidden w-[min(40%,29rem)] lg:block">
+            <KartSketch draw={intro} start={900} />
+            {nowEntry && (
+              <div data-reveal className="reveal-up pointer-events-auto mt-6 flex justify-end" style={delay(WELCOME.cue + 300)}>
+                <NowLine entry={nowEntry} />
+              </div>
+            )}
           </div>
         </section>
 
@@ -521,8 +560,13 @@ export function HomeStory() {
         {items.length > 0 && (
           <section aria-labelledby="now-heading" className="pt-16">
             <div data-reveal className="reveal-up">
-              <h2 id="now-heading" className="title-display text-4xl sm:text-5xl">What I'm working on</h2>
-              <p className="mt-3 text-muted">My latest projects, on the computer and off it.</p>
+              <p className="eyebrow">
+                <span className="eyebrow-num">01</span>
+                <span aria-hidden className="eyebrow-rule" />
+                Now
+              </p>
+              <h2 id="now-heading" className="title-display mt-4 text-4xl sm:text-5xl">What I'm working on</h2>
+              <p className="mt-3 text-[1.0625rem] text-muted">My latest projects, on the computer and off it.</p>
             </div>
             {items.map((item, i) => (
               <ProjectStop key={item.project.id} item={item} flip={i % 2 === 1} animate={animate} />

@@ -71,5 +71,16 @@ export function supabaseSource({ url, key }: { url: string; key: string }): Sour
         id: r.id, date: r.date, title: r.title, project_slug: r.projects.slug, project_title: r.projects.title,
       }))
     },
+    async getLogEntries() {
+      const { data, error } = await db
+        .from('updates')
+        .select('id, project_id, date, title, projects!inner(published)')
+        .eq('published', true)
+        .eq('projects.published', true)
+        .order('date', { ascending: false })
+        .order('created_at', { ascending: false })
+      if (error) throw error
+      return (data as any[]).map((r) => ({ id: r.id, project_id: r.project_id, date: r.date, title: r.title }))
+    },
   }
 }

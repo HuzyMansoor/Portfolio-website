@@ -29,7 +29,7 @@ Without Supabase keys the site shows the local files in `src/content/` (and logs
 
 ```
 src/
-  content/site.ts            your name, greeting, intro, home-page 3D model, bio, skills, contact links
+  content/site.ts            your name, intro, home-page 3D model, portrait, bio, skills, contact links
   content/projects.ts        Phase 1 local projects (seed source)
   content/updates.ts         Phase 1 local updates (seed source)
   types.ts                   the data shape (Project, Update, MediaItem)
@@ -123,6 +123,14 @@ Two ways in:
 - **Hidden shortcut:** tap your name in the top bar **6 times quickly**. A sign-in box with a key appears; enter your admin password and it opens the portal. If you're already signed in on that device, it skips straight to the portal. With `VITE_ADMIN_EMAIL` set it asks for the password only; without it, email and password.
 - **Direct:** go to `/admin` (bookmark it on your phone).
 
+**Shortcuts while you browse your own site.** Once you're signed in on a device, a small bar appears at the bottom-left of every public page (only for you; visitors never download it):
+- **Add update**: on a project page it opens the update form with that project already picked.
+- **Edit**: opens that project's edit form.
+- **Inbox** (with the unread count) and the admin home.
+- **×** hides the bar until you close the tab. Signing out removes it.
+
+The admin home opens with a **Quick post** card ("What did you work on today?"), your last update and how many drafts are waiting.
+
 The password is your Supabase admin account's password (step 4). It is checked by Supabase and is **not stored in the site's code**: anything in the code is downloadable by every visitor. To change it later, change it in Supabase, not in the code. The shortcut only hides the door; the password and the database rules are what actually lock it.
 
 - **New update** → pick the project, date (defaults to today), title, body in Markdown (Write/Preview tabs on phones, side by side on desktop).
@@ -148,7 +156,10 @@ Visitors write you a letter at `/reach-out`: what they think you should build ne
 
 ## Design
 
-- **Colors:** clean white / near-black, deep ink text, one accent ("racing green" `#17855A`). All colors are tokens at the top of `src/index.css`.
+- **Colors:** clean white / soft charcoal, deep ink text, one accent ("racing green" `#17855A`, plus a lighter `--accent-text` for small green text in dark mode). All colors are tokens at the top of `src/index.css`.
+- **Progress line:** every project card and project page shows a line from the start date to today with a dot per build-log entry (on project pages, each dot jumps to its entry). It's drawn from your real dates, so it fills in as you post.
+- **Your photo:** set `portrait` in `src/content/site.ts` (e.g. `/media/me.webp`). Until then the About page shows your initials.
+- **About page numbers** (projects, entries, "building since", latest update) are counted from your data automatically.
 - **Type:** Playfair Display for your name and page titles, EB Garamond for lead paragraphs, Inter for everything you read, JetBrains Mono only for data (dates, specs, numbers).
 - **Home page 3D model:** set in `src/content/site.ts` → `heroModel`. Drop your GLB in `public/media/`, point `src` at it, and set `placeholder: false`. For the poster, use a transparent PNG/WebP screenshot of the same view; until you have one, remove the `poster` line and a neutral placeholder shows while the model loads.
 

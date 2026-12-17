@@ -136,9 +136,9 @@ export function UpdateForm() {
 
       <ActionBar>
         {error && <p role="alert" className="mr-auto w-full text-sm text-[#C42B1C] sm:w-auto dark:text-[#FF8A7A]">{error}</p>}
-        {!error && pending > 0 && <p role="status" className="mr-auto font-mono text-xs uppercase tracking-wider text-muted">Uploading {pending}…</p>}
+        {!error && pending > 0 && <p role="status" className="mr-auto text-sm font-medium text-muted">Uploading {pending}…</p>}
         {!error && !pending && savedAs && !dirty && (
-          <p role="status" className="mr-auto font-mono text-xs uppercase tracking-wider text-muted">
+          <p role="status" className="mr-auto text-sm font-medium text-muted">
             {savedAs === 'live' ? 'Published' : 'Draft saved'}
             {savedAs === 'live' && project?.published && <> · <a className="text-fg underline decoration-accent underline-offset-4" href={`/projects/${project.slug}#update-${fields.id}`} target="_blank" rel="noopener">View</a></>}
           </p>

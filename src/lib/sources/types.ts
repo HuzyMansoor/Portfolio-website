@@ -1,4 +1,4 @@
-import type { Project, RecentUpdate, Update } from '../../types'
+import type { LogEntry, Project, RecentUpdate, Update } from '../../types'
 
 /** Public, read-only data source. Only ever returns published content. */
 export interface Source {
@@ -7,4 +7,6 @@ export interface Source {
   getUpdatesForProject(projectId: string): Promise<Update[]>
   /** Newest published updates across all published projects. */
   getRecentUpdates(limit: number): Promise<RecentUpdate[]>
+  /** Every published entry of every published project, newest first (dates and titles only). */
+  getLogEntries(): Promise<LogEntry[]>
 }

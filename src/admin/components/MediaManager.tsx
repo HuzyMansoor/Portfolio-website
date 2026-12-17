@@ -167,18 +167,18 @@ export function MediaManager({ items, setItems, folder, onRemoved }: {
 
   return (
     <div>
-      <span className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-muted">Media</span>
+      <span className="mb-1.5 block text-sm font-medium text-muted">Media</span>
 
       {items.length > 0 && (
         <ol className="mb-4 space-y-3">
           {items.map((item, i) => (
-            <li key={item.key} className="rounded-md border border-line p-3">
+            <li key={item.key} className="rounded-2xl border border-line p-3">
               <div className="flex gap-3">
                 <Thumb item={item} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
+                      <p className="text-xs font-medium text-muted">
                         {item.type}{item.type === 'embed' && ` · ${parseEmbed(item.url)?.provider ?? ''}`}
                       </p>
                       <p className="truncate text-sm">{item.fileName ?? (item.type === 'embed' ? item.url : item.url.split('/').pop())}</p>
@@ -214,7 +214,7 @@ export function MediaManager({ items, setItems, folder, onRemoved }: {
                     </button>
                   )}
                   {(item.type === 'video' || item.type === 'model') && (
-                    <label className="inline-flex min-h-11 cursor-pointer items-center font-mono text-xs uppercase tracking-wider text-muted hover:text-fg">
+                    <label className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-muted hover:text-fg">
                       {item.poster_url ? 'Replace poster image' : '+ Poster image'}
                       <input type="file" accept="image/*" className="sr-only" onChange={(e) => { addPoster(item.key, e.target.files?.[0]); e.target.value = '' }} />
                     </label>
@@ -230,9 +230,9 @@ export function MediaManager({ items, setItems, folder, onRemoved }: {
         onDragOver={(e) => { e.preventDefault(); setDragging(true) }}
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
-        className={`rounded-md border border-dashed p-6 text-center transition-colors duration-150 ${dragging ? 'border-accent bg-surface' : 'border-line-strong'}`}
+        className={`rounded-2xl border border-dashed p-6 text-center transition-colors duration-150 ${dragging ? 'border-accent bg-surface' : 'border-line-strong'}`}
       >
-        <button type="button" onClick={() => input.current?.click()} className="inline-flex min-h-11 items-center rounded-md border border-line-strong bg-bg px-4 text-sm font-medium hover:bg-surface">
+        <button type="button" onClick={() => input.current?.click()} className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-bg px-4 text-sm font-medium hover:bg-surface">
           Add photos, videos or 3D models
         </button>
         <p className="mt-2 text-sm text-muted">
@@ -242,11 +242,11 @@ export function MediaManager({ items, setItems, folder, onRemoved }: {
       </div>
 
       <div className="mt-4">
-        <label htmlFor="embed-url" className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-muted">Add a YouTube or Instagram link</label>
+        <label htmlFor="embed-url" className="mb-1.5 block text-sm font-medium text-muted">Add a YouTube or Instagram link</label>
         <div className="flex gap-2">
           <input id="embed-url" type="url" inputMode="url" className={inputClass} placeholder="https://youtu.be/… or https://www.instagram.com/reel/…" value={embedUrl}
             onChange={(e) => setEmbedUrl(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addEmbed() } }} />
-          <button type="button" onClick={addEmbed} className="min-h-11 shrink-0 rounded-md border border-line-strong px-4 text-sm font-medium hover:bg-surface">Add</button>
+          <button type="button" onClick={addEmbed} className="min-h-11 shrink-0 rounded-full border border-line-strong px-5 text-sm font-medium hover:bg-surface">Add</button>
         </div>
         {embedError && <p role="alert" className="mt-1.5 text-sm text-[#C42B1C] dark:text-[#FF8A7A]">{embedError}</p>}
       </div>
@@ -262,7 +262,7 @@ function Thumb({ item }: { item: Item }) {
   if (item.type === 'image' && item.url) return <img src={item.url} alt="" className={`${box} object-cover`} />
   if ((item.type === 'video' || item.type === 'model') && item.poster_url) return <img src={item.poster_url} alt="" className={`${box} object-cover`} />
   return (
-    <span className={`${box} flex items-center justify-center font-mono text-[10px] uppercase text-muted`}>
+    <span className={`${box} flex items-center justify-center text-[11px] font-medium text-muted`}>
       {item.type === 'model' ? <CubeIcon width={20} height={20} /> : item.type === 'embed' ? 'link' : item.type}
     </span>
   )

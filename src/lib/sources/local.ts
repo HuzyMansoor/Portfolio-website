@@ -41,5 +41,12 @@ export const localSource: Source = {
         const p = live.get(u.project_id)!
         return { id: u.id, date: u.date, title: u.title, project_slug: p.slug, project_title: p.title }
       })
+  },  async getLogEntries() {
+    const live = new Set(projects.filter((p) => p.published).map((p) => p.id))
+    return updates
+      .map((u, i) => ({ u, i }))
+      .filter(({ u }) => u.published && live.has(u.project_id))
+      .sort((a, b) => b.u.date.localeCompare(a.u.date) || b.i - a.i)
+      .map(({ u }) => ({ id: u.id, project_id: u.project_id, date: u.date, title: u.title }))
   },
 }

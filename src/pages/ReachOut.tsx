@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Stamp } from '../components/Stamp'
 import { Link } from 'react-router-dom'
 import { Container } from '../components/Container'
 import { ArrowRight } from '../components/Icons'
@@ -51,7 +52,7 @@ export function ReachOut() {
     return (
       <Container className="max-w-2xl py-20 sm:py-28">
         <div className="letter-sent">
-          <p className="lead text-muted">Letter sent</p>
+          <p className="eyebrow"><span aria-hidden className="eyebrow-rule !ml-0" />Letter sent</p>
           <h1 className="title-display mt-2 text-4xl sm:text-5xl">Thank you, {name.trim().split(' ')[0]}.</h1>
           <p className="intro-serif mt-6 text-fg/80">
             I read every letter myself.{' '}
@@ -80,8 +81,8 @@ export function ReachOut() {
 
   return (
     <Container className="max-w-2xl py-16 sm:py-24">
-      <p className="lead text-muted">Reach out</p>
-      <h1 className="title-display mt-1 text-4xl sm:text-5xl">Write me a letter</h1>
+      <p className="eyebrow"><span aria-hidden className="eyebrow-rule !ml-0" />Reach out</p>
+      <h1 className="title-display mt-4 text-[clamp(2.5rem,6vw,3.75rem)]">Write me a letter</h1>
       <p className="intro-serif mt-5 text-fg/80">
         Have an idea for what I should build next? Need something made? Think something on here could be better? Tell me.
         I read every letter myself.
@@ -100,7 +101,8 @@ export function ReachOut() {
           </select>
         </div>
 
-        <div className="letter-paper mt-8">
+        <div className="letter-paper mt-12">
+          <Stamp />
           <p className="letter-salutation">Dear {firstName},</p>
           <label htmlFor="letter-body" className="sr-only">Your letter</label>
           <textarea

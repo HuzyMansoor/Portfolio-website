@@ -12,7 +12,7 @@ export function UpdatesList() {
   return (
     <>
       <PageHeader title="Updates">
-        <Link to={`/admin/updates/new${project ? `?project=${project}` : ''}`} className="inline-flex min-h-11 items-center rounded-md border border-fg bg-fg px-4 text-sm font-medium text-bg hover:opacity-90">
+        <Link to={`/admin/updates/new${project ? `?project=${project}` : ''}`} className="inline-flex min-h-11 items-center pop rounded-full border border-accent bg-accent px-5 text-sm font-medium text-accent-ink hover:brightness-110">
           New update
         </Link>
       </PageHeader>
